@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171717">
+  <title>Marginalia — Luciano F. Vital</title>
+  <meta name="description" content="Um caderno de poesia no navegador, da primeira linha ao ensaio e à publicação visual.">
+  <link rel="canonical" href="https://www.lucianofvital.com.br/projetos/marginalia.html">
+  <link rel="icon" href="../img/logo-icon.png" type="image/png">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:url" content="https://www.lucianofvital.com.br/projetos/marginalia.html">
+  <meta property="og:title" content="Marginalia — Luciano F. Vital">
+  <meta property="og:description" content="Um caderno de poesia no navegador, da primeira linha ao ensaio e à publicação visual.">
+  <meta property="og:image" content="https://www.lucianofvital.com.br/assets/obra/marginalia.webp">
+  <meta property="og:image:alt" content="Captura do editor de poemas e do laboratório de rimas do Marginalia.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/script.js" type="module"></script>
+</head>
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <a class="signature" href="../"><span class="monogram" aria-hidden="true">LV<span>.</span></span><span>Luciano F. Vital</span></a>
+      <a class="text-link" href="../#projetos">Projetos</a>
+    </div>
+  </header>
+  <main class="case-main paper grain" id="conteudo" tabindex="-1">
+    <article>
+      <div class="case-top shell">
+        <p class="label kicker">Projeto autoral · Aplicação web</p>
+        <h1 class="section-title display">Marginalia</h1>
+        <p class="lead">Um caderno de poesia no navegador, da primeira linha ao ensaio e à publicação visual.</p>
+        <div class="actions">
+          <a class="button button-ink" href="https://lucianofvital.github.io/marginalia/">Abrir projeto</a>
+          <a class="button button-outline" href="https://github.com/lucianofvital/marginalia">Ver repositório</a>
+          <button class="button button-outline" type="button" data-open-preview aria-haspopup="dialog" hidden>Ampliar captura</button>
+        </div>
+      </div>
+      <figure class="case-image grain">
+        <img src="../assets/obra/marginalia.webp" width="1200" height="750" alt="Captura do editor de poemas e do laboratório de rimas do Marginalia." fetchpriority="high">
+        <figcaption>Captura do editor de poemas e do laboratório de rimas do Marginalia.</figcaption>
+      </figure>
+      <div class="case-content shell case-grid">
+        <dl class="case-facts">
+          <div><dt class="label">Papel de Luciano</dt><dd>Idealização, interface e desenvolvimento front-end.</dd></div>
+          <div><dt class="label">Tecnologia / formato</dt><dd>HTML, CSS, módulos JavaScript, service worker e Supabase.</dd></div>
+        </dl>
+        <div class="case-body">
+          <section><h2 class="display">O problema</h2><p>Escrever, organizar um acervo, ensaiar um recital e preparar peças costuma espalhar o mesmo poema por várias ferramentas. O Marginalia reúne essas etapas em um caderno.</p></section>
+          <section><h2 class="display">Decisões de interface</h2><p>O fluxo começa pelo editor. Fragmentos e busca ajudam a retomar textos. A leitura por versos leva o poema ao ensaio, e o estúdio reaproveita o conteúdo em peças e carrosséis.</p></section>
+          <section><h2 class="display">Arquitetura</h2><p>O editor salva localmente. A experiência de visitante dispensa cadastro, e a sincronização do acervo entre dispositivos acontece com conta e conexão. Um service worker dá suporte ao uso offline após o carregamento inicial.</p></section>
+          <section><h2 class="display">Um caminho para experimentar</h2><p>Escreva um verso como visitante. Abra o modo de leitura e veja como o mesmo texto passa da escrita para o ensaio.</p></section>
+          <a class="text-link" href="../#projetos">Voltar aos projetos</a>
+        </div>
+      </div>
+    </article>
+    <dialog class="case-dialog" aria-labelledby="preview-title">
+      <div class="dialog-bar">
+        <h2 class="display" id="preview-title">Marginalia</h2>
+        <button class="button button-outline" type="button" data-close-preview>Fechar</button>
+      </div>
+      <img src="../assets/obra/marginalia.webp" width="1200" height="750" alt="Captura do editor de poemas e do laboratório de rimas do Marginalia." loading="lazy">
+      <a class="text-link" href="https://lucianofvital.github.io/marginalia/">Abrir projeto</a>
+    </dialog>
+  </main>
+  <footer class="footer case-footer">
+    <div class="shell footer-grid">
+      <a class="signature" href="../">Luciano F. Vital</a>
+      <a class="text-link" href="../#contato">Iniciar uma conversa</a>
+      <small>Recife, Pernambuco, Brasil</small>
+    </div>
+  </footer>
+</body>
+</html>
