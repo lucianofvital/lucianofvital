@@ -1,10 +1,30 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-   
-   <!-- Página Principal (Única página do site) -->
-   <url>
-      <loc>https://www.lucianofvital.com.br/</loc>
-      <lastmod>2026-08-11</lastmod>
-   </url>
-
+  <url>
+    <loc>https://www.lucianofvital.com.br/</loc>
+  </url>
+  <url>
+    <loc>https://www.lucianofvital.com.br/projetos/banca-criativa.html</loc>
+  </url>
+  <url>
+    <loc>https://www.lucianofvital.com.br/projetos/marginalia.html</loc>
+  </url>
+  <url>
+    <loc>https://www.lucianofvital.com.br/projetos/afrologia.html</loc>
+  </url>
+  <url>
+    <loc>https://www.lucianofvital.com.br/projetos/site-vitrine.html</loc>
+  </url>
+  <url>
+    <loc>https://www.lucianofvital.com.br/projetos/teleprag.html</loc>
+  </url>
+  <url>
+    <loc>https://www.lucianofvital.com.br/projetos/gabriela-araujo.html</loc>
+  </url>
+  <url>
+    <loc>https://www.lucianofvital.com.br/projetos/sobonire.html</loc>
+  </url>
+  <url>
+    <loc>https://www.lucianofvital.com.br/projetos/reel-de-oferta.html</loc>
+  </url>
 </urlset>
