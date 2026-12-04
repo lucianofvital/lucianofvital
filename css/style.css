@@ -110,7 +110,7 @@ button { cursor: pointer; color: inherit; }
 }
 .hero-halftone { position: absolute; z-index: 2; inset: 5% -6% 28% 50%; background: radial-gradient(circle, #171717 20%, transparent 27%) 0 0 / 5px 5px; mask-image: linear-gradient(120deg, transparent, #000 55%, transparent 96%); transform: rotate(-10deg); }
 .portrait-mask { position: absolute; inset: -3% 0 10% -6%; z-index: 4; display: flex; justify-content: center; align-items: end; overflow: clip; }
-.hero-portrait { width: min(100%, 35rem); max-width: none; height: 100%; object-fit: contain; object-position: center bottom; filter: drop-shadow(4px 5px 1px #17171755); }
+.hero-portrait { width: auto; max-width: 100%; height: 100%; object-fit: contain; object-position: center bottom; clip-path: polygon(0 0, 100% 0, 99% 36%, 100% 44%, 98% 54%, 99.5% 63%, 98% 73%, 100% 85%, 99% 95%, 100% 100%, 0 100%); }
 .hero-film { position: absolute; inset: auto 0 11% -5%; z-index: 5; height: 12%; background-color: var(--paper); background-image: url("../assets/obra/grao.webp"), repeating-linear-gradient(90deg, #1717179e 0 1px, transparent 1px 8px); transform: rotate(-3deg); clip-path: polygon(0 23%, 99% 0, 98% 47%, 100% 68%, 94% 87%, 83% 73%, 75% 94%, 62% 79%, 55% 94%, 45% 82%, 29% 100%, 17% 79%, 2% 95%); }
 .hero-caption { position: absolute; z-index: 6; bottom: 0; right: 0; max-width: 100%; display: grid; justify-items: end; gap: .15rem; text-align: right; font-size: .73rem; color: var(--muted-dark); }
 .hero-caption span:first-child { color: var(--paper); }
@@ -321,7 +321,6 @@ button { cursor: pointer; color: inherit; }
   .hero-art { position: absolute; margin: 0; inset: 7.5% 5.7% 7% 44%; height: auto; }
   .hero-paper { inset: 9% 4% 14% 4%; transform: rotate(-10deg); }
   .portrait-mask { inset: 0 -1% 8% -8%; }
-  .hero-portrait { width: 100%; object-fit: contain; }
   .hero-film { bottom: 9%; left: -5%; right: 0; height: 7%; }
   .hero-caption { right: 1%; bottom: 2%; font-size: .78rem; grid-auto-flow: column; column-gap: 1.4rem; }
   .hero-register { top: 3%; right: 4%; }
