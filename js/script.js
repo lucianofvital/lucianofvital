@@ -1,3 +1,5 @@
+import { setupWebsitePreview } from './preview.js';
+
 const page = document.documentElement;
 const wideNavigation = matchMedia('(min-width: 700px)');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -75,6 +77,26 @@ function setupContact() {
       feedback.textContent = `WhatsApp: ${number}.`;
     }
   });
+}
+
+function setupFloatingContact() {
+  if (!('IntersectionObserver' in window)) return;
+  const float = document.querySelector('[data-floating-contact]');
+  const hero = document.querySelector('.hero');
+  const footer = document.querySelector('.site-footer');
+  let pastHero = false;
+  let atFooter = false;
+
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.target === hero) pastHero = !entry.isIntersecting && entry.boundingClientRect.bottom <= 0;
+      if (entry.target === footer) atFooter = entry.isIntersecting;
+    }
+    float.hidden = !pastHero || atFooter;
+  });
+
+  observer.observe(hero);
+  observer.observe(footer);
 }
 
 function setupLab() {
@@ -183,15 +205,20 @@ async function setupMotion() {
   } catch {
     return;
   }
-  const { initMotion } = await import('./motion.js');
-  initMotion(window.gsap, window.ScrollTrigger);
+  const { initMotion } = await import('./motion.js?v=2');
+  let lenisScript;
+  initMotion(window.gsap, window.ScrollTrigger, () => lenisScript ??= loadScript('../assets/vendor/lenis.min.js'));
 }
+
+setupWebsitePreview();
 
 if (document.querySelector('.hero')) {
   setupNavigation();
   setupContact();
+  setupFloatingContact();
   setupLab();
-  setupMotion();
 } else {
   setupCasePreview();
 }
+
+setupMotion();

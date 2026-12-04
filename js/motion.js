@@ -59,6 +59,77 @@ function editorialMotion(gsap, desktop) {
     .fromTo('.banca-logo', { x: 8, rotation: -13 }, { x: -10, rotation: -3 }, 0);
 }
 
+function depthMotion(gsap, desktop) {
+  const intensity = desktop ? 1 : .42;
+  const scene = trigger => ({ trigger, start: 'top bottom', end: 'bottom top', scrub: .55 });
+  gsap.utils.toArray('.lab-poster').forEach(poster => {
+    const layers = poster.querySelectorAll('.lab-type, .lab-type-outline, .proof-word');
+    gsap.fromTo(layers, { y: 28 * intensity }, { y: -20 * intensity, ease: 'none', scrollTrigger: scene(poster) });
+  });
+
+  if (!desktop) {
+    gsap.utils.toArray('.project-visual').forEach(visual => {
+      gsap.fromTo(visual.querySelector('img'), { y: 9 }, { y: -9, ease: 'none', scrollTrigger: scene(visual) });
+    });
+  }
+
+  gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: scene('.footer-art') })
+    .fromTo('.footer-shadow', { y: -20 * intensity, rotation: -13 }, { y: 24 * intensity, rotation: -7 }, 0)
+    .fromTo('.footer-ticket', { y: 24 * intensity, rotation: 10 }, { y: -20 * intensity, rotation: 3 }, 0)
+    .fromTo('.footer-tape', { x: 25 * intensity, rotation: 28 }, { x: -16 * intensity, rotation: 15 }, 0)
+    .fromTo('.footer-halftone', { y: 38 * intensity }, { y: -27 * intensity }, 0);
+}
+
+function caseMotion(gsap, desktop) {
+  const figure = document.querySelector('.case-image');
+  const image = figure.querySelector('img');
+  gsap.fromTo(image, { y: desktop ? 24 : 9, scale: .98 }, {
+    y: desktop ? -20 : -8, scale: 1.015, ease: 'none',
+    scrollTrigger: { trigger: figure, start: 'top bottom', end: 'bottom top', scrub: .55 }
+  });
+}
+
+function smoothScroll(gsap, ScrollTrigger, loadLenis) {
+  const events = new AbortController();
+  let lenis;
+  const tick = time => lenis?.raf(time * 1000);
+
+  function anchorClick(event) {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+    const link = event.target.closest('a[href^="#"]:not(.skip)');
+    if (!link?.hash || link.target) return;
+    const target = document.getElementById(link.hash.slice(1));
+    if (!target) return;
+    event.preventDefault();
+    if (location.hash !== link.hash) history.pushState(null, '', link.hash);
+    target.tabIndex = -1;
+    target.focus({ preventScroll: true });
+    const padding = Number.parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+    lenis.scrollTo(scrollY + target.getBoundingClientRect().top - padding);
+  }
+
+  const ready = window.Lenis ? Promise.resolve() : loadLenis();
+  ready.then(() => {
+    if (events.signal.aborted || !window.Lenis) return;
+    lenis = new window.Lenis({ lerp: .105, syncTouch: false, autoToggle: true, stopInertiaOnNavigate: true });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(tick);
+    document.addEventListener('click', anchorClick, { signal: events.signal });
+  }).catch(() => {});
+
+  return {
+    scrollTo(top, immediate) {
+      if (lenis) lenis.scrollTo(top, { immediate });
+      else window.scrollTo({ top, behavior: immediate ? 'instant' : 'smooth' });
+    },
+    destroy() {
+      events.abort();
+      gsap.ticker.remove(tick);
+      lenis?.destroy();
+    }
+  };
+}
+
 function skillsCollage(gsap, ScrollTrigger) {
   const art = document.querySelector('.skills-art');
   const sheet = art.querySelector('.skills-paper');
@@ -97,7 +168,7 @@ function skillsCollage(gsap, ScrollTrigger) {
   };
 }
 
-function setupGallery(gsap, ScrollTrigger) {
+function setupGallery(gsap, scroller) {
   const stage = document.querySelector('[data-gallery]');
   const viewport = stage.querySelector('.gallery-window');
   const track = stage.querySelector('.work-track');
@@ -147,8 +218,17 @@ function setupGallery(gsap, ScrollTrigger) {
   function show(index, behavior) {
     const { start, end } = tween.scrollTrigger;
     const top = start + (end - start) * positions()[index];
-    window.scrollTo({ top: Math.min(Math.ceil(top), Math.floor(end - 1)), behavior });
+    const target = Math.min(Math.ceil(top), Math.floor(end - 1));
+    if (scroller) scroller.scrollTo(target, behavior === 'instant');
+    else window.scrollTo({ top: target, behavior });
   }
+
+  cards.forEach(card => {
+    gsap.fromTo(card.querySelector('.project-visual img'), { xPercent: -3, yPercent: 1 }, {
+      xPercent: 3, yPercent: -1, ease: 'none',
+      scrollTrigger: { trigger: card, containerAnimation: tween, start: 'left right', end: 'right left', scrub: .5 }
+    });
+  });
 
   const listenerOptions = { signal: listeners.signal };
   buttons.forEach(button => button.addEventListener('click', () => {
@@ -193,7 +273,7 @@ function magneticButtons(gsap) {
   return () => handlers.abort();
 }
 
-export function initMotion(gsap, ScrollTrigger) {
+export function initMotion(gsap, ScrollTrigger, loadLenis) {
   if (!gsap || !ScrollTrigger) return;
   gsap.registerPlugin(ScrollTrigger);
 
@@ -205,15 +285,23 @@ export function initMotion(gsap, ScrollTrigger) {
     animate: '(prefers-reduced-motion: no-preference)'
   }, ({ conditions }) => {
     if (!conditions.animate) return;
+    if (document.querySelector('.case-main')) {
+      caseMotion(gsap, conditions.desktop);
+      return;
+    }
+
+    const scroller = conditions.desktop && conditions.finePointer ? smoothScroll(gsap, ScrollTrigger, loadLenis) : null;
     heroMotion(gsap, conditions.desktop);
     editorialMotion(gsap, conditions.desktop);
-    const stopGallery = conditions.desktop ? setupGallery(gsap, ScrollTrigger) : null;
+    depthMotion(gsap, conditions.desktop);
+    const stopGallery = conditions.desktop ? setupGallery(gsap, scroller) : null;
     const stopCollage = conditions.collage ? skillsCollage(gsap, ScrollTrigger) : null;
     const stopMagnets = conditions.finePointer ? magneticButtons(gsap) : null;
     return () => {
       stopGallery?.();
       stopCollage?.();
       stopMagnets?.();
+      scroller?.destroy();
     };
   });
 
