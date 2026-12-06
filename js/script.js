@@ -99,71 +99,56 @@ function setupFloatingContact() {
   observer.observe(footer);
 }
 
-function setupLab() {
-  const kinetic = document.querySelector('[data-experiment="type"]');
-  const registration = document.querySelector('[data-experiment="register"]');
-  const position = kinetic.querySelector('input');
-  const offset = registration.querySelector('input');
-  const play = kinetic.querySelector('[data-play]');
-  let frame = 0;
+function setupDesignReel() {
+  const selector = document.querySelector('.design-selector');
+  const buttons = [...selector.querySelectorAll('button')];
+  const pieces = buttons.map(button => document.getElementById(button.getAttribute('aria-controls')));
+  let active = 0;
+  let transition;
 
-  function draw() {
-    kinetic.style.setProperty('--poster-x', `${position.value}%`);
-    registration.style.setProperty('--shift', `${Number(offset.value) * 0.035}rem`);
-  }
-
-  function pause() {
-    cancelAnimationFrame(frame);
-    frame = 0;
-    play.textContent = 'Animar cartaz';
-  }
-
-  function updatePreference() {
-    pause();
-    play.hidden = reducedMotion.matches;
-  }
-
-  function animate() {
-    const angle = Math.asin((Number(position.value) - 50) / 50);
-    const start = performance.now();
-    function tick(now) {
-      position.value = String(Math.round(50 + Math.sin(angle + (now - start) / 580) * 50));
-      draw();
-      frame = requestAnimationFrame(tick);
-    }
-    play.textContent = 'Pausar animação';
-    frame = requestAnimationFrame(tick);
-  }
-
-  for (const experiment of [kinetic, registration]) {
-    experiment.querySelector('.lab-controls').hidden = false;
-  }
-  position.addEventListener('input', () => {
-    pause();
-    draw();
-  });
-  offset.addEventListener('input', draw);
-  registration.querySelector('[data-reset]').addEventListener('click', () => {
-    offset.value = '0';
-    draw();
-    offset.focus();
-  });
-  play.addEventListener('click', () => {
-    if (frame) pause();
-    else if (!reducedMotion.matches) animate();
-  });
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) pause();
-  });
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) pause();
+  function show(index) {
+    if (active === index) return;
+    transition?.cancel();
+    active = index;
+    pieces[active].querySelector('img').loading = 'eager';
+    buttons.forEach((button, position) => {
+      button.setAttribute('aria-pressed', String(position === active));
+      pieces[position].hidden = position !== active;
     });
-    observer.observe(kinetic);
+
+    if (!reducedMotion.matches) {
+      transition = pieces[active].querySelector('.design-projection').animate([
+        { opacity: .58, clipPath: 'inset(0 2% 20% 2%)' },
+        { opacity: 1, clipPath: 'inset(0)' }
+      ], { duration: 410, easing: 'cubic-bezier(.22,.72,.24,1)' });
+    }
   }
-  reducedMotion.addEventListener('change', updatePreference);
-  draw();
-  updatePreference();
+
+  selector.hidden = false;
+  pieces.slice(1).forEach(piece => { piece.hidden = true; });
+  if ('IntersectionObserver' in window) {
+    const nearby = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      pieces.forEach(piece => { piece.querySelector('img').loading = 'eager'; });
+      nearby.disconnect();
+    }, { rootMargin: '420px' });
+    nearby.observe(selector);
+  }
+  buttons.forEach((button, index) => button.addEventListener('click', () => show(index)));
+  selector.addEventListener('keydown', event => {
+    const steps = { ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1 };
+    let index;
+    if (event.key === 'Home') index = 0;
+    else if (event.key === 'End') index = buttons.length - 1;
+    else if (event.key in steps) index = (buttons.indexOf(event.target) + steps[event.key] + buttons.length) % buttons.length;
+    if (index === undefined) return;
+    event.preventDefault();
+    buttons[index].focus();
+    show(index);
+  });
+  reducedMotion.addEventListener('change', () => {
+    if (reducedMotion.matches) transition?.cancel();
+  });
 }
 
 function setupCasePreview() {
@@ -205,7 +190,7 @@ async function setupMotion() {
   } catch {
     return;
   }
-  const { initMotion } = await import('./motion.js?v=2');
+  const { initMotion } = await import('./motion.js?v=3');
   let lenisScript;
   initMotion(window.gsap, window.ScrollTrigger, () => lenisScript ??= loadScript('../assets/vendor/lenis.min.js'));
 }
@@ -216,7 +201,7 @@ if (document.querySelector('.hero')) {
   setupNavigation();
   setupContact();
   setupFloatingContact();
-  setupLab();
+  setupDesignReel();
 } else {
   setupCasePreview();
 }

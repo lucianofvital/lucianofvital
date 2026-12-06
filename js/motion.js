@@ -1,11 +1,26 @@
 function heroMotion(gsap, desktop) {
   const hero = document.querySelector('.hero');
-  if (!location.hash && scrollY < 64) {
+  const words = [...hero.querySelectorAll('.hero-line > span')];
+  const title = words.map(word => word.textContent);
+  if (!hero.dataset.entered && !location.hash && scrollY < 64) {
+    hero.dataset.entered = 'true';
+    words.forEach((word, index) => {
+      word.setAttribute('aria-hidden', 'true');
+      word.replaceChildren(...Array.from(title[index], letter => {
+        const character = document.createElement('span');
+        character.className = 'hero-char';
+        character.textContent = letter;
+        return character;
+      }));
+    });
+
     gsap.timeline({ defaults: { ease: 'power3.out' } })
-      .from('.hero-line > span', { yPercent: 24, duration: .69, stagger: .065 }, 0)
-      .from('.hero-paper', { xPercent: 15, rotation: -17, duration: .78 }, 0)
-      .from('.hero-portrait', { xPercent: 8, duration: .85 }, .02)
-      .from('.hero-film', { xPercent: -12, duration: .65 }, .12);
+      .fromTo(words, { clipPath: 'inset(-22% 0 100% 0)' }, { clipPath: 'inset(-22% -2% -5% -2%)', duration: .74, stagger: .1 }, 0)
+      .from('.hero-char', { yPercent: 73, rotation: 7, duration: .72, stagger: .025 }, .05)
+      .from('.hero-paper', { xPercent: 17, rotation: -16, duration: .86 }, 0)
+      .from('.hero-portrait', { xPercent: 11, scale: 1.07, duration: .93 }, .04)
+      .from('.hero-light', { xPercent: -35, opacity: 0, duration: .82 }, .19)
+      .from('.hero-film', { xPercent: -12, duration: .69 }, .15);
   }
 
   const scene = gsap.timeline({
@@ -15,6 +30,7 @@ function heroMotion(gsap, desktop) {
   scene.to('.hero-paper', { y: desktop ? 105 : 28, rotation: -4 }, 0)
     .to('.hero-portrait', { y: desktop ? 56 : 14 }, 0)
     .to('.hero-halftone', { y: desktop ? 138 : 40 }, 0)
+    .to('.hero-light', { x: desktop ? 75 : 24, y: desktop ? 87 : 21 }, 0)
     .to('.hero-film', { x: desktop ? -42 : -14, y: desktop ? 20 : 8 }, 0);
   if (desktop) scene.to('.hero-line', { y: -68, stagger: .08 }, 0);
 }
@@ -62,10 +78,14 @@ function editorialMotion(gsap, desktop) {
 function depthMotion(gsap, desktop) {
   const intensity = desktop ? 1 : .42;
   const scene = trigger => ({ trigger, start: 'top bottom', end: 'bottom top', scrub: .55 });
-  gsap.utils.toArray('.lab-poster').forEach(poster => {
-    const layers = poster.querySelectorAll('.lab-type, .lab-type-outline, .proof-word');
-    gsap.fromTo(layers, { y: 28 * intensity }, { y: -20 * intensity, ease: 'none', scrollTrigger: scene(poster) });
+  gsap.fromTo('.projection-light', { x: -25 * intensity }, {
+    x: 42 * intensity, ease: 'none', scrollTrigger: scene('.design-showcase')
   });
+
+  gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: scene('.recital-art') })
+    .fromTo('.recital-backing', { y: -27 * intensity, rotation: -13 }, { y: 18 * intensity, rotation: -6 }, 0)
+    .fromTo('.recital-photo', { y: 25 * intensity, scale: 1.065 }, { y: -20 * intensity, scale: 1.085 }, 0)
+    .fromTo('.recital-zine', { y: 27 * intensity, rotation: -14 }, { y: -16 * intensity, rotation: -7 }, 0);
 
   if (!desktop) {
     gsap.utils.toArray('.project-visual').forEach(visual => {

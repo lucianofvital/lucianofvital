@@ -15,25 +15,24 @@
   <meta property="og:locale" content="pt_BR">
   <meta property="og:site_name" content="Luciano F. Vital">
   <meta property="og:url" content="https://www.lucianofvital.com.br/">
-  <meta property="og:title" content="Luciano F. Vital — Entre a rua e o código">
+  <meta property="og:title" content="Luciano F. Vital — Design, código e poesia">
   <meta property="og:description" content="Design, desenvolvimento criativo e cultura independente. Do Recife para a web.">
-  <meta property="og:image" content="https://www.lucianofvital.com.br/assets/obra/compartilhar.jpg">
+  <meta property="og:image" content="https://www.lucianofvital.com.br/assets/obra/compartilhar.jpg?v=3">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Retrato de Luciano com a manchete Design. Código. Rua.">
+  <meta property="og:image:alt" content="Retrato de Luciano com a manchete Design. Código. Poesia.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Luciano F. Vital — Entre a rua e o código">
+  <meta name="twitter:title" content="Luciano F. Vital — Design, código e poesia">
   <meta name="twitter:description" content="Design, desenvolvimento criativo e cultura independente. Do Recife para a web.">
-  <meta name="twitter:image" content="https://www.lucianofvital.com.br/assets/obra/compartilhar.jpg">
-  <meta name="twitter:image:alt" content="Retrato de Luciano com a manchete Design. Código. Rua.">
+  <meta name="twitter:image" content="https://www.lucianofvital.com.br/assets/obra/compartilhar.jpg?v=3">
+  <meta name="twitter:image:alt" content="Retrato de Luciano com a manchete Design. Código. Poesia.">
   <link rel="preload" href="assets/fonts/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v=2">
+  <link rel="stylesheet" href="css/style.css?v=3">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Person",
     "name": "Luciano F. Vital",
-    "alternateName": "Chico Preto",
     "url": "https://www.lucianofvital.com.br/",
     "image": "https://www.lucianofvital.com.br/assets/obra/luciano-arquivo.webp",
     "jobTitle": "Designer e desenvolvedor criativo front-end",
@@ -47,9 +46,26 @@
     "knowsAbout": ["Design gráfico", "Web design", "Desenvolvimento front-end", "Motion design", "Design editorial"]
   }
   </script>
-  <script src="js/script.js?v=2" type="module"></script>
+  <script>
+    const openingMotion = matchMedia('(prefers-reduced-motion: no-preference)');
+    if (!location.hash && openingMotion.matches) {
+      try {
+        if (!sessionStorage.getItem('lv-opening')) {
+          document.documentElement.classList.add('has-opening');
+          sessionStorage.setItem('lv-opening', '1');
+          const endOpening = () => document.documentElement.classList.remove('has-opening');
+          document.addEventListener('animationend', event => {
+            if (event.animationName === 'opening-cut') endOpening();
+          });
+          openingMotion.addEventListener('change', endOpening, { once: true });
+        }
+      } catch {}
+    }
+  </script>
+  <script src="js/script.js?v=3" type="module"></script>
 </head>
 <body id="topo">
+  <div class="opening" aria-hidden="true"><span class="opening-mark display">LV<span>.</span></span></div>
   <a class="skip" href="#conteudo">Pular para o conteúdo</a>
   <header class="masthead">
     <div class="shell masthead-inner">
@@ -58,7 +74,7 @@
       <nav class="main-nav" id="menu" aria-label="Navegação principal">
         <a href="#sobre">Sobre</a>
         <a href="#projetos">Projetos</a>
-        <a href="#laboratorio">Laboratório</a>
+        <a href="#design">Design</a>
         <a class="nav-contact" href="#contato"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#chat"></use></svg> Contato</a>
       </nav>
     </div>
@@ -69,16 +85,17 @@
       <div class="shell hero-inner">
         <div class="hero-heading">
           <p class="label hero-label"><span class="signal" aria-hidden="true"></span> Criador independente · Recife, PE</p>
-          <h1 class="hero-title display" id="hero-title">
+          <h1 class="hero-title display" id="hero-title" aria-label="Design. Código. Poesia.">
             <span class="hero-line"><span>Design.</span></span>
             <span class="hero-line outline"><span>Código.</span></span>
-            <span class="hero-line street"><span>Rua.</span></span>
+            <span class="hero-line poetry"><span>Poesia.</span></span>
           </h1>
         </div>
         <figure class="hero-art">
           <div class="hero-art-inner">
             <div class="hero-grid" aria-hidden="true"></div>
             <div class="hero-paper grain" aria-hidden="true"></div>
+            <div class="hero-light" aria-hidden="true"></div>
             <div class="hero-halftone" aria-hidden="true"></div>
             <div class="hero-register register" aria-hidden="true"></div>
             <div class="portrait-mask">
@@ -97,7 +114,7 @@
         </div>
       </div>
       <div class="hero-strip">
-        <div class="shell"><a href="#sobre"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#down"></use></svg> Entre a rua e o código</a><span>Portfólio independente</span></div>
+        <div class="shell"><a href="#sobre"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#down"></use></svg> Design, código e poesia</a><a href="#afrologia">Recital Afrologia <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#right"></use></svg></a></div>
       </div>
     </section>
 
@@ -107,14 +124,14 @@
           <p class="label kicker">Sobre / território criativo</p>
           <h2 class="display section-title" id="about-title">Minha origem <span>também é</span> linguagem.</h2>
           <p>Sou Luciano F. Vital, designer e desenvolvedor front-end do Recife. No Alto José do Pinho e na cena independente, meu trabalho passa pelo papel, pela tela e pelo microfone.</p>
-          <p>Como <strong>Chico Preto</strong>, escrevo e recito poesia marginal com o Afrologia. No design e no código, levo comigo a página de zine, o lambe-lambe e o ritmo de quem aprende a fazer circular as próprias ideias.</p>
-          <a class="text-link" href="projetos/afrologia.html">Conheça o trabalho com o Afrologia</a>
+          <p>Faço sites, peças gráficas e projetos de poesia. O zine, o lambe-lambe e o ritmo do verso também fazem parte da maneira como penso uma página, na tela ou no papel.</p>
+          <a class="text-link" href="#afrologia">Conheça o Recital Afrologia</a>
         </div>
         <figure class="about-art">
           <div class="about-backing grain" aria-hidden="true"></div>
           <div class="about-type display" aria-hidden="true">RECIFE</div>
           <img class="about-photo" src="assets/obra/luciano-arquivo.webp" alt="Luciano F. Vital diante de uma parede clara" width="720" height="900" loading="lazy" decoding="async">
-          <figcaption class="label about-note">Luciano F. Vital<br><strong>Chico Preto nos recitais.</strong></figcaption>
+          <figcaption class="label about-note">Luciano F. Vital<br><strong>Recife, Pernambuco</strong></figcaption>
         </figure>
       </div>
     </section>
@@ -195,53 +212,78 @@
         </div>
       </div>
 
+    </section>
+
+    <section class="design-showcase grain" id="design" aria-labelledby="design-title">
+      <span class="section-anchor" id="laboratorio" aria-hidden="true"></span>
       <div class="shell">
-        <a class="work-reel" href="projetos/reel-de-oferta.html">
-          <img src="assets/obra/reel-oferta.webp" alt="" width="140" height="175" loading="lazy" decoding="async">
-          <span><span class="label">Motion e direção de arte</span><strong class="display">Reel de Oferta</strong></span>
-          <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#right"></use></svg>
-        </a>
+        <div class="section-heading">
+          <div><p class="label kicker">Design gráfico</p><h2 class="display section-title" id="design-title">Design<br>em quadro.</h2></div>
+          <p>Direção de arte em cartazes, campanhas e peças digitais. Cada trabalho pede um jeito próprio de conduzir o olhar.</p>
+        </div>
+
+        <div class="design-reel">
+          <div class="design-selector" role="group" aria-label="Selecionar peça de design" hidden>
+            <button type="button" aria-controls="peca-banca" aria-pressed="true">
+              <span class="label">01</span><strong>Banca Criativa</strong>
+              <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#right"></use></svg>
+            </button>
+            <button type="button" aria-controls="peca-sites" aria-pressed="false">
+              <span class="label">02</span><strong>Sites que impressionam</strong>
+              <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#right"></use></svg>
+            </button>
+            <button type="button" aria-controls="peca-comida" aria-pressed="false">
+              <span class="label">03</span><strong>Campanha gastronômica</strong>
+              <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#right"></use></svg>
+            </button>
+          </div>
+          <div class="design-frames" aria-live="polite">
+            <figure class="design-frame design-banca" id="peca-banca">
+              <div class="design-projection grain">
+                <div class="projection-light" aria-hidden="true"></div>
+                <img src="assets/obra/design-banca.webp" width="640" height="1200" alt="Peça da Banca Criativa em carvão, laranja e papel quente" loading="lazy" decoding="async">
+              </div>
+              <figcaption><strong>Banca Criativa</strong><span>Comunicação visual do estúdio</span></figcaption>
+            </figure>
+            <figure class="design-frame design-web" id="peca-sites">
+              <div class="design-projection grain">
+                <div class="projection-light" aria-hidden="true"></div>
+                <img src="assets/obra/design-sites.webp" width="640" height="960" alt="Cartaz Sites que impressionam com fotografia e tipografia ampliada" loading="lazy" decoding="async">
+              </div>
+              <figcaption><strong>Sites que impressionam</strong><span>Cartaz digital · Direção de arte</span></figcaption>
+            </figure>
+            <figure class="design-frame design-food" id="peca-comida">
+              <div class="design-projection grain">
+                <div class="projection-light" aria-hidden="true"></div>
+                <img src="assets/obra/design-gastronomia.webp" width="640" height="960" alt="Grade de peças gastronômicas com fotografias de pratos e fundos em vermelho" loading="lazy" decoding="async">
+              </div>
+              <figcaption><strong>Campanha gastronômica</strong><span>Sistema visual para redes sociais</span></figcaption>
+            </figure>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="lab grain" id="laboratorio" aria-labelledby="lab-title">
-      <div class="shell">
-        <div class="section-heading">
-          <div><p class="label kicker">Laboratório criativo</p><h2 class="display section-title" id="lab-title">Testes de impressão.</h2></div>
-          <p>Dois experimentos de composição. Mexa nos controles para ver o cartaz mudar.</p>
+    <section class="recital grain" id="afrologia" aria-labelledby="recital-title">
+      <div class="shell recital-grid">
+        <div class="recital-copy">
+          <p class="label kicker">Poesia marginal · Recife e Região Metropolitana</p>
+          <h2 class="display section-title" id="recital-title">Recital<br><span>Afrologia.</span></h2>
+          <p>O Afrologia nasceu em 2019, do encontro de poetas marginais das periferias do Recife e da Região Metropolitana. O coletivo ocupa espaços públicos com poesia, recital e publicação independente.</p>
+          <p>No coletivo, escrevo e me apresento com o nome artístico Chico Preto.</p>
+          <div class="actions">
+            <a class="button button-orange" href="https://lucianofvital.github.io/afrologia/">Ir ao site do recital <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+            <a class="text-link" href="https://lucianofvital.github.io/afrologia/#poetas">Conhecer os poetas</a>
+          </div>
         </div>
-        <div class="lab-grid">
-          <article class="lab-item" data-experiment="type">
-            <div class="lab-poster poster-type grain" aria-hidden="true">
-              <div class="lab-type display"><span>Verso</span><span>solto.</span></div>
-              <div class="lab-type-outline display"><span>Verso</span><span>solto.</span></div>
-              <div class="lab-disc"></div>
-            </div>
-            <div class="lab-copy">
-              <h3 class="display">Verso solto</h3><p>Um recorte atravessa a palavra enquanto o contorno mantém a leitura.</p>
-              <div class="lab-controls" hidden>
-                <label for="type-position">Posição do recorte</label>
-                <input id="type-position" type="range" min="0" max="100" value="48">
-                <button class="button button-outline" type="button" data-play>Animar cartaz</button>
-              </div>
-            </div>
-          </article>
-          <article class="lab-item" data-experiment="register">
-            <div class="lab-poster poster-register grain" aria-hidden="true">
-              <span class="lab-register mark-a"></span><span class="lab-register mark-b"></span><span class="lab-register mark-c"></span>
-              <span class="register proof-register"></span>
-              <span class="proof-word display">Registro</span>
-            </div>
-            <div class="lab-copy">
-              <h3 class="display">Fora de registro</h3><p>Desloque as camadas para simular o desalinhamento de uma impressão em três passagens.</p>
-              <div class="lab-controls" hidden>
-                <label for="register-position">Deslocamento das camadas</label>
-                <input id="register-position" type="range" min="0" max="100" value="54">
-                <button class="button button-outline" type="button" data-reset>Alinhar camadas</button>
-              </div>
-            </div>
-          </article>
-        </div>
+        <figure class="recital-art">
+          <div class="recital-backing grain" aria-hidden="true"></div>
+          <div class="recital-photo-frame">
+            <img class="recital-photo" src="assets/obra/afrologia-coletivo.webp" width="840" height="1121" alt="Integrantes do Afrologia reunidos diante de uma parede com cartazes" loading="lazy" decoding="async">
+          </div>
+          <img class="recital-zine" src="assets/obra/afrologia-zine.webp" width="320" height="464" alt="Capa da primeira edição do zine Afrologia" loading="lazy" decoding="async">
+          <figcaption class="label">Coletivo Afrologia · Edição independente</figcaption>
+        </figure>
       </div>
     </section>
 
@@ -323,10 +365,12 @@
           <p class="label">Explorar</p>
           <a href="#sobre">Sobre</a>
           <a href="#projetos">Projetos</a>
-          <a href="#laboratorio">Laboratório</a>
+          <a href="#design">Design</a>
+          <a href="#afrologia">Recital Afrologia</a>
         </nav>
         <nav aria-label="Redes e estúdio">
           <p class="label">Na rede</p>
+          <a href="links/"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#window"></use></svg> Links da bio</a>
           <a href="https://www.instagram.com/lucianofvital/"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#instagram"></use></svg> Instagram</a>
           <a href="https://github.com/lucianofvital"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#code"></use></svg> GitHub</a>
           <a href="https://lucianofvital.github.io/bancacriativa/"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#external"></use></svg> Banca Criativa</a>
