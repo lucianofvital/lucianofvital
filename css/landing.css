@@ -31,7 +31,7 @@
 .film-visuals, .film-visuals::after, .film-grain, .film-landscape, .film-interface, .film-type, .film-glow { position: absolute; inset: 0; }
 .film-visuals { overflow: clip; z-index: -1; pointer-events: none; }
 .film-landscape, .film-interface { width: 100%; height: 100%; object-fit: cover; object-position: 63% 54%; }
-.film-landscape { transform: scale(1.045); filter: brightness(1.32) sepia(0); transition: opacity .65s, filter .65s; }
+.film-landscape { transform: scale(1.045); transition: opacity .65s, filter .65s; }
 .film-interface { inset: 8% -2% 9% 30%; width: 73%; height: 83%; opacity: 0; object-fit: cover; transform: rotate(-7deg) scale(1.12); transition: opacity .65s, transform .85s var(--ease); filter: grayscale(1) brightness(.58) blur(1px); }
 .film-visuals::after { content: ""; background: linear-gradient(90deg,#130f0dc9 0%,#100e0d67 54%,#0e0d0b34 100%), linear-gradient(0deg,#120f0e 0%,transparent 34%,transparent 81%,#12100ed0 100%); }
 .film-type { z-index: 1; display: flex; flex-direction: column; justify-content: center; align-items: start; gap: .08em; overflow: hidden; color: #f5efe320; font-size: clamp(4rem,13vw,15rem); line-height: .78; white-space: nowrap; letter-spacing: -.012em; transform: rotate(-7deg) scale(1.34); mask-image: radial-gradient(ellipse at 41% 48%, #000 20%, #0009 45%, transparent 81%); }
@@ -53,7 +53,7 @@
 .film-curtain-bottom { bottom: 0; transform-origin: bottom; }
 .film-hero[data-scene="codigo"] .film-interface { opacity: .76; transform: rotate(-4deg) scale(1.05); }
 .film-hero[data-scene="codigo"] .film-landscape { opacity: .32; }
-.film-hero[data-scene="poesia"] .film-landscape { filter: brightness(1) sepia(.5); }
+.film-hero[data-scene="poesia"] .film-landscape { filter: brightness(.96) sepia(.34); }
 .film-hero[data-scene="poesia"] .film-glow { background-color: #e85d2622; }
 
 .film-shell { position: relative; display: grid; grid-template-rows: auto minmax(0,1fr) auto; min-height: max(39rem, calc(100svh - var(--masthead))); padding-block: 1.03rem 1.7rem; }
