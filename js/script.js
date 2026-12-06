@@ -100,54 +100,75 @@ function setupFloatingContact() {
 }
 
 function setupDesignReel() {
-  const selector = document.querySelector('.design-selector');
+  const floor = document.querySelector('.design-floor');
+  const stack = floor.querySelector('.design-stack');
+  const controls = document.querySelector('.design-controls');
+  const selector = controls.querySelector('.design-selection');
   const buttons = [...selector.querySelectorAll('button')];
   const pieces = buttons.map(button => document.getElementById(button.getAttribute('aria-controls')));
+  const dialog = document.querySelector('.design-dialog');
+  const dialogTitle = dialog.querySelector('h2');
+  const detail = dialog.querySelector('img');
+  const count = controls.querySelector('.design-counter');
   let active = 0;
-  let transition;
+  let opener;
 
   function show(index) {
-    if (active === index) return;
-    transition?.cancel();
-    active = index;
-    pieces[active].querySelector('img').loading = 'eager';
-    buttons.forEach((button, position) => {
-      button.setAttribute('aria-pressed', String(position === active));
-      pieces[position].hidden = position !== active;
+    active = (index + pieces.length) % pieces.length;
+    pieces.forEach((piece, position) => {
+      const positionInStack = (position - active + pieces.length) % pieces.length;
+      piece.dataset.position = ['active', 'next', 'previous'][positionInStack];
+      piece.querySelector('a').tabIndex = position === active ? 0 : -1;
+      buttons[position].setAttribute('aria-pressed', String(position === active));
     });
-
-    if (!reducedMotion.matches) {
-      transition = pieces[active].querySelector('.design-projection').animate([
-        { opacity: .58, clipPath: 'inset(0 2% 20% 2%)' },
-        { opacity: 1, clipPath: 'inset(0)' }
-      ], { duration: 410, easing: 'cubic-bezier(.22,.72,.24,1)' });
-    }
+    count.value = `${String(active + 1).padStart(2, '0')} / ${String(pieces.length).padStart(2, '0')}`;
   }
 
-  selector.hidden = false;
-  pieces.slice(1).forEach(piece => { piece.hidden = true; });
-  if ('IntersectionObserver' in window) {
-    const nearby = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return;
-      pieces.forEach(piece => { piece.querySelector('img').loading = 'eager'; });
-      nearby.disconnect();
-    }, { rootMargin: '420px' });
-    nearby.observe(selector);
-  }
+  show(0);
+  floor.classList.add('is-stacked');
+  controls.hidden = false;
   buttons.forEach((button, index) => button.addEventListener('click', () => show(index)));
-  selector.addEventListener('keydown', event => {
-    const steps = { ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1 };
-    let index;
-    if (event.key === 'Home') index = 0;
-    else if (event.key === 'End') index = buttons.length - 1;
-    else if (event.key in steps) index = (buttons.indexOf(event.target) + steps[event.key] + buttons.length) % buttons.length;
-    if (index === undefined) return;
-    event.preventDefault();
-    buttons[index].focus();
-    show(index);
+  controls.querySelectorAll('[data-design-step]').forEach(button => {
+    button.addEventListener('click', () => show(active + Number(button.dataset.designStep)));
   });
-  reducedMotion.addEventListener('change', () => {
-    if (reducedMotion.matches) transition?.cancel();
+  selector.addEventListener('keydown', event => {
+    const step = { ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1 }[event.key];
+    if (!step) return;
+    event.preventDefault();
+    show(buttons.indexOf(event.target) + step);
+    buttons[active].focus();
+  });
+
+  pieces.forEach((piece, index) => {
+    const link = piece.querySelector('a');
+    const artwork = piece.querySelector('img');
+    if (typeof dialog.showModal === 'function') link.setAttribute('aria-haspopup', 'dialog');
+    link.addEventListener('click', event => {
+      if (event.button !== 0 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      if (index !== active) {
+        event.preventDefault();
+        show(index);
+        return;
+      }
+      if (typeof dialog.showModal !== 'function') return;
+      event.preventDefault();
+      opener = link;
+      dialogTitle.textContent = piece.querySelector('figcaption strong').textContent;
+      detail.alt = artwork.alt;
+      detail.src = link.href;
+      dialog.showModal();
+    });
+  });
+  dialog.addEventListener('close', () => opener?.focus({ preventScroll: true }));
+  stack.addEventListener('pointermove', event => {
+    if (event.pointerType !== 'mouse' || reducedMotion.matches) return;
+    const box = stack.getBoundingClientRect();
+    stack.style.setProperty('--stack-x', `${12 * ((event.clientX - box.left) / box.width - .5)}px`);
+    stack.style.setProperty('--stack-y', `${10 * ((event.clientY - box.top) / box.height - .5)}px`);
+  }, { passive: true });
+  stack.addEventListener('pointerleave', () => {
+    stack.style.removeProperty('--stack-x');
+    stack.style.removeProperty('--stack-y');
   });
 }
 
@@ -190,7 +211,7 @@ async function setupMotion() {
   } catch {
     return;
   }
-  const { initMotion } = await import('./motion.js?v=3');
+  const { initMotion } = await import('./motion.js?v=4');
   let lenisScript;
   initMotion(window.gsap, window.ScrollTrigger, () => lenisScript ??= loadScript('../assets/vendor/lenis.min.js'));
 }

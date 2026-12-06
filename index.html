@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#171717">
   <title>Luciano F. Vital — Designer e desenvolvedor criativo no Recife</title>
-  <meta name="description" content="Portfólio de Luciano F. Vital, designer e desenvolvedor front-end no Recife. Projetos de design gráfico, web, movimento e poesia.">
+  <meta name="description" content="Luciano F. Vital cria sites, landing pages e peças de design no Recife. Veja os trabalhos e peça um orçamento pelo WhatsApp.">
   <meta name="author" content="Luciano F. Vital">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://www.lucianofvital.com.br/">
@@ -17,17 +17,17 @@
   <meta property="og:url" content="https://www.lucianofvital.com.br/">
   <meta property="og:title" content="Luciano F. Vital — Design, código e poesia">
   <meta property="og:description" content="Design, desenvolvimento criativo e cultura independente. Do Recife para a web.">
-  <meta property="og:image" content="https://www.lucianofvital.com.br/assets/obra/compartilhar.jpg?v=3">
+  <meta property="og:image" content="https://www.lucianofvital.com.br/assets/obra/compartilhar.jpg?v=4">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Retrato de Luciano com a manchete Design. Código. Poesia.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Luciano F. Vital — Design, código e poesia">
   <meta name="twitter:description" content="Design, desenvolvimento criativo e cultura independente. Do Recife para a web.">
-  <meta name="twitter:image" content="https://www.lucianofvital.com.br/assets/obra/compartilhar.jpg?v=3">
+  <meta name="twitter:image" content="https://www.lucianofvital.com.br/assets/obra/compartilhar.jpg?v=4">
   <meta name="twitter:image:alt" content="Retrato de Luciano com a manchete Design. Código. Poesia.">
   <link rel="preload" href="assets/fonts/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v=3">
+  <link rel="stylesheet" href="css/style.css?v=4">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -46,93 +46,77 @@
     "knowsAbout": ["Design gráfico", "Web design", "Desenvolvimento front-end", "Motion design", "Design editorial"]
   }
   </script>
+  <link rel="stylesheet" href="css/landing.css?v=4">
   <script>
-    const openingMotion = matchMedia('(prefers-reduced-motion: no-preference)');
-    if (!location.hash && openingMotion.matches) {
+    if (!location.hash && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
       try {
-        if (!sessionStorage.getItem('lv-opening')) {
-          document.documentElement.classList.add('has-opening');
-          sessionStorage.setItem('lv-opening', '1');
-          const endOpening = () => document.documentElement.classList.remove('has-opening');
-          document.addEventListener('animationend', event => {
-            if (event.animationName === 'opening-cut') endOpening();
-          });
-          openingMotion.addEventListener('change', endOpening, { once: true });
-        }
+        if (!sessionStorage.getItem('lv-film-seen')) document.documentElement.classList.add('has-opening');
       } catch {}
     }
   </script>
-  <script src="js/script.js?v=3" type="module"></script>
+  <script src="js/intro.js?v=4" defer></script>
+  <script src="js/script.js?v=4" type="module"></script>
 </head>
-<body id="topo">
-  <div class="opening" aria-hidden="true"><span class="opening-mark display">LV<span>.</span></span></div>
+<body id="topo" class="page-landing">
+  <div class="opening" aria-label="Abertura do portfólio">
+    <div class="opening-center">
+      <p class="opening-name display">Luciano F. Vital<span>.</span></p>
+      <div class="opening-line" aria-hidden="true"><span></span></div>
+      <span class="opening-count label" aria-hidden="true">000</span>
+    </div>
+    <button class="opening-skip" type="button">Pular abertura</button>
+  </div>
   <a class="skip" href="#conteudo">Pular para o conteúdo</a>
   <header class="masthead">
     <div class="shell masthead-inner">
       <a class="signature" href="#topo"><span class="monogram" aria-hidden="true">LV<span>.</span></span><span>Luciano F. Vital</span></a>
       <button class="menu-toggle" type="button" aria-controls="menu" aria-expanded="false" hidden>Menu <span aria-hidden="true"></span></button>
       <nav class="main-nav" id="menu" aria-label="Navegação principal">
-        <a href="#sobre">Sobre</a>
+        <a href="#servicos">Serviços</a>
         <a href="#projetos">Projetos</a>
         <a href="#design">Design</a>
-        <a class="nav-contact" href="#contato"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#chat"></use></svg> Contato</a>
+        <a class="nav-contact" href="#contato"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#chat"></use></svg> Pedir orçamento</a>
       </nav>
     </div>
   </header>
 
   <main id="conteudo" tabindex="-1">
-    <section class="hero grain" id="hero" aria-labelledby="hero-title">
-      <div class="shell hero-inner">
-        <div class="hero-heading">
-          <p class="label hero-label"><span class="signal" aria-hidden="true"></span> Criador independente · Recife, PE</p>
-          <h1 class="hero-title display" id="hero-title" aria-label="Design. Código. Poesia.">
-            <span class="hero-line"><span>Design.</span></span>
-            <span class="hero-line outline"><span>Código.</span></span>
-            <span class="hero-line poetry"><span>Poesia.</span></span>
+    <section class="hero film-hero" id="hero" data-scene="design" aria-labelledby="hero-title">
+      <div class="film-visuals" aria-hidden="true">
+        <img class="film-landscape" src="assets/obra/paisagem-1440.webp" srcset="assets/obra/paisagem-720.webp 720w, assets/obra/paisagem-1440.webp 1440w" sizes="100vw" width="1440" height="810" alt="" fetchpriority="high" data-opening-asset>
+        <img class="film-interface" src="assets/obra/marginalia.webp" width="1200" height="750" alt="" decoding="async">
+        <div class="film-type display"><span>Design Código Poesia</span><span>Código Poesia Design</span><span>Poesia Design Código</span><span>Design Código Poesia</span></div>
+        <div class="film-glow"></div>
+        <div class="film-grain grain"></div>
+        <div class="film-curtain film-curtain-top"></div>
+        <div class="film-curtain film-curtain-bottom"></div>
+      </div>
+
+      <div class="shell film-shell">
+        <div class="film-header">
+          <p class="label film-credit">Luciano F. Vital · Recife, PE</p>
+          <button class="film-replay" type="button" data-replay-opening hidden>Rever abertura <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#right"></use></svg></button>
+        </div>
+        <div class="film-stage">
+          <picture class="film-portrait">
+            <img src="assets/obra/luciano-recorte-880.webp" srcset="assets/obra/luciano-recorte-560.webp 560w, assets/obra/luciano-recorte-880.webp 880w" sizes="(max-width: 699px) 59vw, 34vw" width="880" height="1149" alt="Retrato de Luciano F. Vital" data-opening-asset>
+          </picture>
+          <h1 class="film-title display" id="hero-title" aria-label="Design. Código. Poesia.">
+            <span class="film-word" data-shot="design"><span>Design.</span></span>
+            <span class="film-word" data-shot="codigo"><span>Código.</span></span>
+            <span class="film-word" data-shot="poesia"><span>Poesia.</span></span>
           </h1>
         </div>
-        <figure class="hero-art">
-          <div class="hero-art-inner">
-            <div class="hero-grid" aria-hidden="true"></div>
-            <div class="hero-paper grain" aria-hidden="true"></div>
-            <div class="hero-light" aria-hidden="true"></div>
-            <div class="hero-halftone" aria-hidden="true"></div>
-            <div class="hero-register register" aria-hidden="true"></div>
-            <div class="portrait-mask">
-              <img class="hero-portrait" src="assets/obra/luciano-recorte-880.webp" srcset="assets/obra/luciano-recorte-560.webp 560w, assets/obra/luciano-recorte-880.webp 880w" sizes="(max-width: 699px) 62vw, 44vw" width="880" height="1149" alt="Retrato de Luciano F. Vital com camisa de estampa geométrica" fetchpriority="high">
-            </div>
-            <span class="hero-film" aria-hidden="true"></span>
-            <figcaption class="hero-caption label"><span>Luciano F. Vital</span><span>Recife, Pernambuco</span></figcaption>
+        <div class="film-bottom">
+          <div class="film-offer">
+            <p>Sites e design para quem quer vender.</p>
+            <span>Landing pages, identidade visual e peças pra divulgar teu trabalho.</span>
           </div>
-        </figure>
-        <div class="hero-info">
-          <p><strong>Desenvolvedor criativo e designer.</strong><br>Faço sites, peças gráficas e experiências em movimento.</p>
           <div class="actions">
-            <a class="button button-orange" href="#projetos" data-magnetic><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#work"></use></svg><span>Explorar projetos</span></a>
-            <a class="button button-outline" href="#contato" data-magnetic><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#chat"></use></svg><span>Iniciar uma conversa</span></a>
+            <a class="button button-orange" href="#contato"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#whatsapp"></use></svg> Pedir orçamento</a>
+            <a class="button button-outline" href="#projetos">Ver trabalhos <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#down"></use></svg></a>
           </div>
         </div>
-      </div>
-      <div class="hero-strip">
-        <div class="shell"><a href="#sobre"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#down"></use></svg> Design, código e poesia</a><a href="#afrologia">Recital Afrologia <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#right"></use></svg></a></div>
-      </div>
-    </section>
-
-    <section class="about paper grain" id="sobre" aria-labelledby="about-title">
-      <div class="shell about-grid">
-        <div class="about-copy">
-          <p class="label kicker">Sobre / território criativo</p>
-          <h2 class="display section-title" id="about-title">Minha origem <span>também é</span> linguagem.</h2>
-          <p>Sou Luciano F. Vital, designer e desenvolvedor front-end do Recife. No Alto José do Pinho e na cena independente, meu trabalho passa pelo papel, pela tela e pelo microfone.</p>
-          <p>Faço sites, peças gráficas e projetos de poesia. O zine, o lambe-lambe e o ritmo do verso também fazem parte da maneira como penso uma página, na tela ou no papel.</p>
-          <a class="text-link" href="#afrologia">Conheça o Recital Afrologia</a>
-        </div>
-        <figure class="about-art">
-          <div class="about-backing grain" aria-hidden="true"></div>
-          <div class="about-type display" aria-hidden="true">RECIFE</div>
-          <img class="about-photo" src="assets/obra/luciano-arquivo.webp" alt="Luciano F. Vital diante de uma parede clara" width="720" height="900" loading="lazy" decoding="async">
-          <figcaption class="label about-note">Luciano F. Vital<br><strong>Recife, Pernambuco</strong></figcaption>
-        </figure>
       </div>
     </section>
 
@@ -140,7 +124,7 @@
       <div class="shell">
         <div class="section-heading">
           <div><p class="label kicker">Especialidades</p><h2 class="display section-title" id="skills-title">O que eu faço.</h2></div>
-          <p>Da direção de arte ao código que coloca a ideia no ar.</p>
+          <p>Tem um serviço pra apresentar, uma oferta pra divulgar ou um site pra lançar? Posso cuidar do visual e da experiência.</p>
         </div>
         <div class="skills-layout">
           <ol class="skills-list">
@@ -165,11 +149,69 @@
       </div>
     </section>
 
+    <section class="design-showcase grain" id="design" aria-labelledby="design-title">
+      <span class="section-anchor" id="laboratorio" aria-hidden="true"></span>
+      <div class="shell">
+        <div class="design-intro">
+          <div>
+            <p class="label kicker">Mostra de design</p>
+            <p>Cartazes, campanhas e peças digitais.</p>
+          </div>
+          <a class="text-link" href="#contato">Pedir orçamento de design <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#right"></use></svg></a>
+        </div>
+        <div class="design-floor">
+          <h2 class="design-backdrop display" id="design-title"><span>Design</span><span>gráfico.</span></h2>
+          <div class="design-stack">
+            <figure class="design-card" data-position="active" id="peca-banca">
+              <a class="design-piece" href="assets/obra/design-banca.webp">
+                <img src="assets/obra/design-banca.webp" width="640" height="1200" alt="Cartaz Seu corre merece aparecer da Banca Criativa" loading="lazy" decoding="async">
+                <span class="design-expand" aria-hidden="true"><svg class="icon"><use href="assets/icons.svg#external"></use></svg></span>
+              </a>
+              <figcaption><strong>Seu corre merece aparecer</strong><span>Campanha digital · Banca Criativa</span></figcaption>
+            </figure>
+            <figure class="design-card" data-position="next" id="peca-sites">
+              <a class="design-piece" href="assets/obra/design-sites.webp">
+                <img src="assets/obra/design-sites.webp" width="640" height="960" alt="Cartaz Sites que impressionam com fotografia e tipografia sobrepostas" loading="lazy" decoding="async">
+                <span class="design-expand" aria-hidden="true"><svg class="icon"><use href="assets/icons.svg#external"></use></svg></span>
+              </a>
+              <figcaption><strong>Sites que impressionam</strong><span>Cartaz digital · Direção de arte</span></figcaption>
+            </figure>
+            <figure class="design-card" data-position="previous" id="peca-comida">
+              <a class="design-piece" href="assets/obra/design-gastronomia.webp">
+                <img src="assets/obra/design-gastronomia.webp" width="640" height="960" alt="Peças de campanha gastronômica com fotografias de pratos e fundos vermelhos" loading="lazy" decoding="async">
+                <span class="design-expand" aria-hidden="true"><svg class="icon"><use href="assets/icons.svg#external"></use></svg></span>
+              </a>
+              <figcaption><strong>Campanha gastronômica</strong><span>Sistema visual · Redes sociais</span></figcaption>
+            </figure>
+          </div>
+        </div>
+        <div class="design-controls" hidden>
+          <div class="design-selection" role="group" aria-label="Escolher peça">
+            <button type="button" aria-controls="peca-banca" aria-pressed="true">Banca Criativa</button>
+            <button type="button" aria-controls="peca-sites" aria-pressed="false">Cartaz web</button>
+            <button type="button" aria-controls="peca-comida" aria-pressed="false">Gastronomia</button>
+          </div>
+          <div class="design-steppers">
+            <button type="button" data-design-step="-1" aria-label="Peça anterior"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#left"></use></svg></button>
+            <output class="label design-counter">01 / 03</output>
+            <button type="button" data-design-step="1" aria-label="Próxima peça"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#right"></use></svg></button>
+          </div>
+        </div>
+      </div>
+      <dialog class="case-dialog design-dialog" data-lenis-prevent aria-labelledby="design-dialog-title">
+        <div class="dialog-bar">
+          <h2 class="display" id="design-dialog-title">Detalhe da peça</h2>
+          <form method="dialog"><button class="button button-outline" autofocus>Fechar</button></form>
+        </div>
+        <img alt="">
+      </dialog>
+    </section>
+
     <section class="work paper grain" id="projetos" aria-labelledby="work-title">
       <div class="shell work-intro">
         <div class="section-heading">
           <div><p class="label kicker">Portfólio selecionado</p><h2 class="display section-title" id="work-title">Trabalhos <span>em circulação.</span></h2></div>
-          <p>Um estúdio, um caderno de poesia e interfaces que testam como uma ideia pode ganhar forma na web.</p>
+          <p>Abra os sites aqui mesmo, teste no tamanho de um celular e veja como os projetos funcionam.</p>
         </div>
         <nav class="work-index" aria-label="Acesso direto aos estudos de caso">
           <a href="projetos/banca-criativa.html">01 Banca Criativa</a>
@@ -214,75 +256,19 @@
 
     </section>
 
-    <section class="design-showcase grain" id="design" aria-labelledby="design-title">
-      <span class="section-anchor" id="laboratorio" aria-hidden="true"></span>
-      <div class="shell">
-        <div class="section-heading">
-          <div><p class="label kicker">Design gráfico</p><h2 class="display section-title" id="design-title">Design<br>em quadro.</h2></div>
-          <p>Direção de arte em cartazes, campanhas e peças digitais. Cada trabalho pede um jeito próprio de conduzir o olhar.</p>
+    <section class="about paper grain" id="sobre" aria-labelledby="about-title">
+      <div class="shell about-grid">
+        <div class="about-copy">
+          <p class="label kicker">Sobre / território criativo</p>
+          <h2 class="display section-title" id="about-title">Quem faz <span>o trabalho.</span></h2>
+          <p>Sou Luciano F. Vital, designer e desenvolvedor front-end do Recife. Trabalho com pequenos negócios, marcas independentes e projetos culturais.</p>
+          <p>Da primeira ideia à publicação, cuido do visual e do código. O zine, o lambe-lambe e a poesia do Alto José do Pinho também fazem parte da maneira como penso uma página.</p>
         </div>
-
-        <div class="design-reel">
-          <div class="design-selector" role="group" aria-label="Selecionar peça de design" hidden>
-            <button type="button" aria-controls="peca-banca" aria-pressed="true">
-              <span class="label">01</span><strong>Banca Criativa</strong>
-              <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#right"></use></svg>
-            </button>
-            <button type="button" aria-controls="peca-sites" aria-pressed="false">
-              <span class="label">02</span><strong>Sites que impressionam</strong>
-              <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#right"></use></svg>
-            </button>
-            <button type="button" aria-controls="peca-comida" aria-pressed="false">
-              <span class="label">03</span><strong>Campanha gastronômica</strong>
-              <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#right"></use></svg>
-            </button>
-          </div>
-          <div class="design-frames" aria-live="polite">
-            <figure class="design-frame design-banca" id="peca-banca">
-              <div class="design-projection grain">
-                <div class="projection-light" aria-hidden="true"></div>
-                <img src="assets/obra/design-banca.webp" width="640" height="1200" alt="Peça da Banca Criativa em carvão, laranja e papel quente" loading="lazy" decoding="async">
-              </div>
-              <figcaption><strong>Banca Criativa</strong><span>Comunicação visual do estúdio</span></figcaption>
-            </figure>
-            <figure class="design-frame design-web" id="peca-sites">
-              <div class="design-projection grain">
-                <div class="projection-light" aria-hidden="true"></div>
-                <img src="assets/obra/design-sites.webp" width="640" height="960" alt="Cartaz Sites que impressionam com fotografia e tipografia ampliada" loading="lazy" decoding="async">
-              </div>
-              <figcaption><strong>Sites que impressionam</strong><span>Cartaz digital · Direção de arte</span></figcaption>
-            </figure>
-            <figure class="design-frame design-food" id="peca-comida">
-              <div class="design-projection grain">
-                <div class="projection-light" aria-hidden="true"></div>
-                <img src="assets/obra/design-gastronomia.webp" width="640" height="960" alt="Grade de peças gastronômicas com fotografias de pratos e fundos em vermelho" loading="lazy" decoding="async">
-              </div>
-              <figcaption><strong>Campanha gastronômica</strong><span>Sistema visual para redes sociais</span></figcaption>
-            </figure>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="recital grain" id="afrologia" aria-labelledby="recital-title">
-      <div class="shell recital-grid">
-        <div class="recital-copy">
-          <p class="label kicker">Poesia marginal · Recife e Região Metropolitana</p>
-          <h2 class="display section-title" id="recital-title">Recital<br><span>Afrologia.</span></h2>
-          <p>O Afrologia nasceu em 2019, do encontro de poetas marginais das periferias do Recife e da Região Metropolitana. O coletivo ocupa espaços públicos com poesia, recital e publicação independente.</p>
-          <p>No coletivo, escrevo e me apresento com o nome artístico Chico Preto.</p>
-          <div class="actions">
-            <a class="button button-orange" href="https://lucianofvital.github.io/afrologia/">Ir ao site do recital <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
-            <a class="text-link" href="https://lucianofvital.github.io/afrologia/#poetas">Conhecer os poetas</a>
-          </div>
-        </div>
-        <figure class="recital-art">
-          <div class="recital-backing grain" aria-hidden="true"></div>
-          <div class="recital-photo-frame">
-            <img class="recital-photo" src="assets/obra/afrologia-coletivo.webp" width="840" height="1121" alt="Integrantes do Afrologia reunidos diante de uma parede com cartazes" loading="lazy" decoding="async">
-          </div>
-          <img class="recital-zine" src="assets/obra/afrologia-zine.webp" width="320" height="464" alt="Capa da primeira edição do zine Afrologia" loading="lazy" decoding="async">
-          <figcaption class="label">Coletivo Afrologia · Edição independente</figcaption>
+        <figure class="about-art">
+          <div class="about-backing grain" aria-hidden="true"></div>
+          <div class="about-type display" aria-hidden="true">RECIFE</div>
+          <img class="about-photo" src="assets/obra/luciano-arquivo.webp" alt="Luciano F. Vital diante de uma parede clara" width="720" height="900" loading="lazy" decoding="async">
+          <figcaption class="label about-note">Luciano F. Vital<br><strong>Recife, Pernambuco</strong></figcaption>
         </figure>
       </div>
     </section>
@@ -291,15 +277,12 @@
       <div class="shell">
         <div class="section-heading">
           <div><p class="label kicker">Processo de trabalho</p><h2 class="display section-title" id="process-title">Da escuta<br>à entrega.</h2></div>
-          <p>Um caminho curto entre entender a demanda e pôr o projeto no mundo.</p>
+          <p>Tu me conta o que precisa, eu proponho um caminho e a gente combina as etapas antes de começar.</p>
         </div>
         <ol class="process-list">
           <li><span class="label">01</span><h3 class="display">Escutar</h3><p>Entendo teu momento e o que o projeto precisa resolver.</p></li>
-          <li><span class="label">02</span><h3 class="display">Investigar</h3><p>Mapeio conteúdo, público, referências e limites.</p></li>
-          <li><span class="label">03</span><h3 class="display">Criar</h3><p>Desenho a direção visual e a estrutura da experiência.</p></li>
-          <li><span class="label">04</span><h3 class="display">Desenvolver</h3><p>Levo a ideia para a tela, o movimento ou a produção gráfica.</p></li>
-          <li><span class="label">05</span><h3 class="display">Refinar</h3><p>Testo no formato de uso e ajusto com teu retorno.</p></li>
-          <li><span class="label">06</span><h3 class="display">Entregar</h3><p>Organizo os arquivos e oriento a publicação ou produção.</p></li>
+          <li><span class="label">02</span><h3 class="display">Criar</h3><p>Desenho a direção visual e a estrutura da experiência.</p></li>
+          <li><span class="label">03</span><h3 class="display">Entregar</h3><p>Organizo os arquivos e oriento a publicação ou produção.</p></li>
         </ol>
         <div class="faq" id="faq">
           <h3 class="display">Antes de começar</h3>
@@ -311,22 +294,6 @@
         </div>
       </div>
     </section>
-
-    <section class="banca grain" id="banca" aria-labelledby="banca-title">
-      <div class="shell banca-grid">
-        <div class="banca-copy">
-          <p class="label kicker">Meu estúdio independente</p>
-          <h2 class="display section-title" id="banca-title">Banca Criativa</h2>
-          <p>Criei a Banca no Recife para reunir serviços criativos e recursos para quem toca o próprio negócio. O portal tem um estúdio, ferramentas de produção, uma revista de guias e uma biblioteca de materiais.</p>
-          <a class="button button-orange" href="https://lucianofvital.github.io/bancacriativa/">Visitar a Banca Criativa</a>
-        </div>
-        <figure class="banca-art">
-          <img class="banca-screen" src="assets/obra/banca.webp" width="1200" height="750" alt="Página inicial da Banca Criativa com a chamada Ideias na rua, negócios na rede" loading="lazy" decoding="async">
-          <div class="banca-logo grain"><img src="assets/obra/banca-logo.svg" width="100" height="100" alt="Símbolo B da Banca Criativa" loading="lazy"></div>
-        </figure>
-      </div>
-    </section>
-
   </main>
 
   <footer class="footer site-footer grain">
@@ -335,22 +302,19 @@
         <div class="contact-copy">
           <p class="label kicker">Contato</p>
           <h2 class="display section-title" id="contact-title">Bora <span>criar?</span></h2>
-          <p class="contact-lead">Me conta o que tu quer colocar no mundo.</p>
+          <p class="contact-lead">Me conta o que tu precisa e o prazo que tem em mente.</p>
           <div class="actions">
-            <a class="button button-ink" id="whatsapp" href="https://wa.me/5581995923434" data-magnetic><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#whatsapp"></use></svg><span>Chamar no WhatsApp</span></a>
+            <a class="button button-ink" id="whatsapp" href="https://wa.me/5581995923434?text=Oi%2C%20Luciano%21%20Quero%20conversar%20sobre%20um%20projeto." data-magnetic><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#whatsapp"></use></svg><span>Pedir orçamento no WhatsApp</span></a>
             <button class="button button-outline" type="button" data-copy-contact hidden><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#copy"></use></svg> Copiar número</button>
           </div>
           <p class="copy-feedback" role="status"></p>
         </div>
-        <div class="footer-art">
-          <div class="footer-shadow grain" aria-hidden="true"></div>
-          <div class="footer-halftone" aria-hidden="true"></div>
-          <div class="footer-ticket grain">
-            <span class="register ticket-register" aria-hidden="true"></span>
-            <span class="footer-mark display" aria-hidden="true">LV.</span>
-            <span class="footer-location label"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#pin"></use></svg> Recife, Pernambuco</span>
-          </div>
-          <span class="footer-tape" aria-hidden="true"></span>
+        <div class="quote-panel grain">
+          <h3 class="display">O que tu precisa?</h3>
+          <p>Escolhe um caminho e abre a conversa com o assunto preenchido.</p>
+          <a href="https://wa.me/5581995923434?text=Oi%2C%20Luciano%21%20Quero%20um%20or%C3%A7amento%20para%20um%20site%20ou%20landing%20page.">Site ou landing page <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+          <a href="https://wa.me/5581995923434?text=Oi%2C%20Luciano%21%20Quero%20um%20or%C3%A7amento%20para%20uma%20identidade%20visual%20ou%20pe%C3%A7a%20gr%C3%A1fica.">Identidade ou peça gráfica <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+          <a href="https://wa.me/5581995923434?text=Oi%2C%20Luciano%21%20Quero%20um%20or%C3%A7amento%20para%20um%20projeto%20de%20motion.">Motion ou vídeo <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
         </div>
       </div>
     </section>
@@ -366,14 +330,12 @@
           <a href="#sobre">Sobre</a>
           <a href="#projetos">Projetos</a>
           <a href="#design">Design</a>
-          <a href="#afrologia">Recital Afrologia</a>
         </nav>
-        <nav aria-label="Redes e estúdio">
+        <nav aria-label="Redes e links">
           <p class="label">Na rede</p>
           <a href="links/"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#window"></use></svg> Links da bio</a>
           <a href="https://www.instagram.com/lucianofvital/"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#instagram"></use></svg> Instagram</a>
           <a href="https://github.com/lucianofvital"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#code"></use></svg> GitHub</a>
-          <a href="https://lucianofvital.github.io/bancacriativa/"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#external"></use></svg> Banca Criativa</a>
         </nav>
       </div>
       <div class="footer-credits">

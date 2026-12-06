@@ -1,38 +1,102 @@
 function heroMotion(gsap, desktop) {
-  const hero = document.querySelector('.hero');
-  const words = [...hero.querySelectorAll('.hero-line > span')];
-  const title = words.map(word => word.textContent);
-  if (!hero.dataset.entered && !location.hash && scrollY < 64) {
-    hero.dataset.entered = 'true';
-    words.forEach((word, index) => {
-      word.setAttribute('aria-hidden', 'true');
-      word.replaceChildren(...Array.from(title[index], letter => {
-        const character = document.createElement('span');
-        character.className = 'hero-char';
-        character.textContent = letter;
-        return character;
-      }));
-    });
+  const hero = document.querySelector('.film-hero');
+  const words = [...hero.querySelectorAll('.film-word')];
+  const text = words.map(word => word.textContent.trim());
+  const listeners = new AbortController();
+  const options = { signal: listeners.signal };
+  let reveal;
+  let wave;
 
-    gsap.timeline({ defaults: { ease: 'power3.out' } })
-      .fromTo(words, { clipPath: 'inset(-22% 0 100% 0)' }, { clipPath: 'inset(-22% -2% -5% -2%)', duration: .74, stagger: .1 }, 0)
-      .from('.hero-char', { yPercent: 73, rotation: 7, duration: .72, stagger: .025 }, .05)
-      .from('.hero-paper', { xPercent: 17, rotation: -16, duration: .86 }, 0)
-      .from('.hero-portrait', { xPercent: 11, scale: 1.07, duration: .93 }, .04)
-      .from('.hero-light', { xPercent: -35, opacity: 0, duration: .82 }, .19)
-      .from('.hero-film', { xPercent: -12, duration: .69 }, .15);
+  words.forEach((word, index) => {
+    const value = word.querySelector('span');
+    word.setAttribute('role', 'button');
+    word.setAttribute('aria-label', `Cena ${text[index].replace('.', '')}`);
+    word.setAttribute('aria-pressed', String(index === 0));
+    word.tabIndex = 0;
+    value.setAttribute('aria-hidden', 'true');
+    value.replaceChildren(...Array.from(text[index], letter => {
+      const glyph = document.createElement('span');
+      glyph.className = 'film-letter';
+      glyph.textContent = letter;
+      return glyph;
+    }));
+  });
+
+  function select(word, repeat = false) {
+    if (!repeat && hero.dataset.scene === word.dataset.shot) return;
+    if (reveal?.isActive()) {
+      if (!repeat) {
+        reveal.eventCallback('onComplete', () => {
+          if (word.matches(':hover')) select(word);
+        });
+        return;
+      }
+      reveal.eventCallback('onComplete', null).progress(1);
+    }
+    hero.dataset.scene = word.dataset.shot;
+    words.forEach(item => item.setAttribute('aria-pressed', String(item === word)));
+    wave?.progress(1).kill();
+    wave = gsap.fromTo(word.querySelectorAll('.film-letter'),
+      { yPercent: 32, scaleY: .68, opacity: .66, filter: 'blur(3px)' },
+      { yPercent: 0, scaleY: 1, opacity: 1, filter: 'blur(0px)', duration: .53, stagger: .029, ease: 'power3.out' }
+    );
   }
+
+  words.forEach(word => {
+    word.addEventListener('pointerenter', event => {
+      if (desktop && event.pointerType === 'mouse') select(word);
+    }, options);
+    word.addEventListener('click', () => select(word, true), options);
+    word.addEventListener('keydown', event => {
+      if (event.key !== 'Enter' && event.key !== ' ') return;
+      event.preventDefault();
+      select(word, true);
+    }, options);
+  });
+
+  function enter() {
+    if (scrollY > 125) return;
+    reveal?.eventCallback('onComplete', null).progress(1).kill();
+    wave?.progress(1).kill();
+    const letters = hero.querySelectorAll('.film-letter');
+    const lines = hero.querySelectorAll('.film-word > span');
+    reveal = gsap.timeline({ defaults: { ease: 'power3.out' } })
+      .fromTo('.film-curtain', { scaleY: 1 }, { scaleY: 0, duration: .85 }, 0)
+      .fromTo('.film-portrait img', { xPercent: 17, scale: 1.105, opacity: .31 }, { xPercent: 0, scale: 1, opacity: 1, duration: 1.04 }, 0)
+      .fromTo(lines, { clipPath: 'inset(-30% -20% 100% -20%)' }, { clipPath: 'inset(-30% -20% -12% -20%)', duration: .74, stagger: .15 }, .07)
+      .fromTo(letters, { yPercent: 84, rotation: 6, opacity: .47, filter: 'blur(6px)' },
+        { yPercent: 0, rotation: 0, opacity: 1, filter: 'blur(0px)', duration: .74, stagger: .035 }, .09)
+      .fromTo('.film-bottom', { y: 18, opacity: .4 }, { y: 0, opacity: 1, duration: .43 }, .58);
+  }
+
+  document.addEventListener('portfolio-opening-reveal', enter, options);
+  if (!document.documentElement.classList.contains('has-opening') && !hero.dataset.entered && !location.hash) enter();
+  hero.dataset.entered = 'true';
 
   const scene = gsap.timeline({
     defaults: { ease: 'none' },
-    scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true }
+    scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: .55 }
   });
-  scene.to('.hero-paper', { y: desktop ? 105 : 28, rotation: -4 }, 0)
-    .to('.hero-portrait', { y: desktop ? 56 : 14 }, 0)
-    .to('.hero-halftone', { y: desktop ? 138 : 40 }, 0)
-    .to('.hero-light', { x: desktop ? 75 : 24, y: desktop ? 87 : 21 }, 0)
-    .to('.hero-film', { x: desktop ? -42 : -14, y: desktop ? 20 : 8 }, 0);
-  if (desktop) scene.to('.hero-line', { y: -68, stagger: .08 }, 0);
+  scene.to('.film-landscape', { y: desktop ? 103 : 44, scale: 1.13 }, 0)
+    .to('.film-type', { x: desktop ? -105 : -32, y: desktop ? -82 : -30 }, 0)
+    .to('.film-portrait', { y: desktop ? 75 : 24 }, 0)
+    .to('.film-title', { y: desktop ? -71 : -25 }, 0);
+
+  return () => {
+    listeners.abort();
+    reveal?.kill();
+    wave?.kill();
+    hero.dataset.scene = 'design';
+    words.forEach((word, index) => {
+      const value = word.querySelector('span');
+      word.removeAttribute('role');
+      word.removeAttribute('aria-label');
+      word.removeAttribute('aria-pressed');
+      word.removeAttribute('tabindex');
+      value.removeAttribute('aria-hidden');
+      value.textContent = text[index];
+    });
+  };
 }
 
 function editorialMotion(gsap, desktop) {
@@ -66,26 +130,14 @@ function editorialMotion(gsap, desktop) {
       scrollTrigger: { trigger: item, start: 'top 89%', once: true }
     });
   });
-
-  const banca = gsap.timeline({
-    defaults: { ease: 'none' },
-    scrollTrigger: { trigger: '.banca-art', start: 'top bottom', end: 'bottom top', scrub: .7 }
-  });
-  banca.fromTo('.banca-screen', { y: 20, rotation: 8 }, { y: -16, rotation: 1 }, 0)
-    .fromTo('.banca-logo', { x: 8, rotation: -13 }, { x: -10, rotation: -3 }, 0);
 }
 
 function depthMotion(gsap, desktop) {
-  const intensity = desktop ? 1 : .42;
+  const intensity = desktop ? 1 : .43;
   const scene = trigger => ({ trigger, start: 'top bottom', end: 'bottom top', scrub: .55 });
-  gsap.fromTo('.projection-light', { x: -25 * intensity }, {
-    x: 42 * intensity, ease: 'none', scrollTrigger: scene('.design-showcase')
-  });
-
-  gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: scene('.recital-art') })
-    .fromTo('.recital-backing', { y: -27 * intensity, rotation: -13 }, { y: 18 * intensity, rotation: -6 }, 0)
-    .fromTo('.recital-photo', { y: 25 * intensity, scale: 1.065 }, { y: -20 * intensity, scale: 1.085 }, 0)
-    .fromTo('.recital-zine', { y: 27 * intensity, rotation: -14 }, { y: -16 * intensity, rotation: -7 }, 0);
+  gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: scene('.design-floor') })
+    .fromTo('.design-backdrop', { y: 39 * intensity }, { y: -37 * intensity }, 0)
+    .fromTo('.design-stack', { y: -22 * intensity }, { y: 23 * intensity }, 0);
 
   if (!desktop) {
     gsap.utils.toArray('.project-visual').forEach(visual => {
@@ -93,11 +145,9 @@ function depthMotion(gsap, desktop) {
     });
   }
 
-  gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: scene('.footer-art') })
-    .fromTo('.footer-shadow', { y: -20 * intensity, rotation: -13 }, { y: 24 * intensity, rotation: -7 }, 0)
-    .fromTo('.footer-ticket', { y: 24 * intensity, rotation: 10 }, { y: -20 * intensity, rotation: 3 }, 0)
-    .fromTo('.footer-tape', { x: 25 * intensity, rotation: 28 }, { x: -16 * intensity, rotation: 15 }, 0)
-    .fromTo('.footer-halftone', { y: 38 * intensity }, { y: -27 * intensity }, 0);
+  gsap.fromTo('.quote-panel', { y: 19 * intensity }, {
+    y: -13 * intensity, ease: 'none', scrollTrigger: scene('.contact')
+  });
 }
 
 function caseMotion(gsap, desktop) {
@@ -311,13 +361,14 @@ export function initMotion(gsap, ScrollTrigger, loadLenis) {
     }
 
     const scroller = conditions.desktop && conditions.finePointer ? smoothScroll(gsap, ScrollTrigger, loadLenis) : null;
-    heroMotion(gsap, conditions.desktop);
+    const stopHero = heroMotion(gsap, conditions.desktop);
     editorialMotion(gsap, conditions.desktop);
     depthMotion(gsap, conditions.desktop);
     const stopGallery = conditions.desktop ? setupGallery(gsap, scroller) : null;
     const stopCollage = conditions.collage ? skillsCollage(gsap, ScrollTrigger) : null;
     const stopMagnets = conditions.finePointer ? magneticButtons(gsap) : null;
     return () => {
+      stopHero();
       stopGallery?.();
       stopCollage?.();
       stopMagnets?.();
