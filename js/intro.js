@@ -31,7 +31,7 @@
     opening.style.setProperty('--opening-progress', '0');
     count.textContent = '000';
 
-    try { sessionStorage.setItem('lv-film-seen', '1'); } catch {}
+    try { sessionStorage.setItem('lv-opening-seen', '1'); } catch {}
     tasks.forEach(task => Promise.resolve(task).catch(() => {}).finally(() => { run.ready++; }));
 
     function draw(now) {

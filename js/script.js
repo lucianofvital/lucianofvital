@@ -1,5 +1,5 @@
 import { setupWebsitePreview } from './preview.js';
-import { setupSwipeGallery } from './gallery.js?v=5';
+import { setupSwipeGallery } from './gallery.js?v=6';
 
 const page = document.documentElement;
 const wideNavigation = matchMedia('(min-width: 700px)');
@@ -105,6 +105,48 @@ function setupFilmBackground() {
     icon.setAttribute('href', `assets/icons.svg?v=5#${paused ? 'play' : 'pause'}`);
     button.setAttribute('aria-label', action);
     button.title = action;
+  });
+}
+
+function setupSceneSelectors() {
+  document.querySelectorAll('[data-scene-selector]').forEach(selector => {
+    const controls = selector.querySelector('.scene-switches');
+    const buttons = [...controls.querySelectorAll('button')];
+    const panels = buttons.map(button => document.getElementById(button.getAttribute('aria-controls')));
+    let active = 0;
+
+    function show(index) {
+      active = index;
+      buttons.forEach((button, position) => {
+        button.setAttribute('aria-pressed', String(index === position));
+        panels[position].hidden = index !== position;
+      });
+    }
+
+    function select(index) {
+      if (active === index) return;
+      show(index);
+      panels[index].dispatchEvent(new Event('portfolio-scene-cut', { bubbles: true }));
+    }
+
+    show(0);
+    controls.hidden = false;
+    selector.classList.add('is-interactive');
+    buttons.forEach((button, index) => button.addEventListener('click', () => select(index)));
+    controls.addEventListener('keydown', event => {
+      const focused = buttons.indexOf(event.target);
+      if (focused < 0) return;
+      const next = {
+        ArrowLeft: (focused + buttons.length - 1) % buttons.length,
+        ArrowRight: (focused + 1) % buttons.length,
+        Home: 0,
+        End: buttons.length - 1
+      }[event.key];
+      if (next === undefined) return;
+      event.preventDefault();
+      select(next);
+      buttons[next].focus({ preventScroll: true });
+    });
   });
 }
 
@@ -260,7 +302,7 @@ async function setupMotion() {
   } catch {
     return;
   }
-  const { initMotion } = await import('./motion.js?v=5');
+  const { initMotion } = await import('./motion.js?v=6');
   let lenisScript;
   initMotion(window.gsap, window.ScrollTrigger, () => lenisScript ??= loadScript('../assets/vendor/lenis.min.js'));
 }
@@ -271,6 +313,7 @@ if (document.querySelector('.hero')) {
   setupNavigation();
   setupFilmBackground();
   setupSwipeGallery();
+  setupSceneSelectors();
   setupContact();
   setupFloatingContact();
   setupDesignReel();

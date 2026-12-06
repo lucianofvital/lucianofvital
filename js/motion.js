@@ -1,4 +1,4 @@
-import { closestProject, projectControls, swipeGalleryQuery } from './gallery.js?v=5';
+import { closestProject, projectControls } from './gallery.js?v=6';
 
 function heroMotion(gsap, desktop) {
   const hero = document.querySelector('.film-hero');
@@ -102,15 +102,6 @@ function heroMotion(gsap, desktop) {
 }
 
 function editorialMotion(gsap, desktop) {
-  const about = gsap.timeline({
-    defaults: { ease: 'none' },
-    scrollTrigger: { trigger: '.about-art', start: 'top bottom', end: 'bottom top', scrub: 1 }
-  });
-  about.fromTo('.about-backing', { x: desktop ? -42 : -15, rotation: -14 }, { x: 14, rotation: -5 }, 0)
-    .fromTo('.about-photo', { y: desktop ? 52 : 18 }, { y: desktop ? -30 : -10 }, 0)
-    .fromTo('.about-type', { x: desktop ? -42 : -12 }, { x: desktop ? 28 : 9 }, 0)
-    .fromTo('.about-note', { y: 13 }, { y: -12 }, 0);
-
   gsap.utils.toArray('.skills-list li').forEach(row => {
     const marks = row.querySelector('.skill-mark');
     gsap.fromTo(marks, { x: desktop ? -55 : -14, rotation: -22, scale: .7 }, {
@@ -125,27 +116,50 @@ function editorialMotion(gsap, desktop) {
       });
     }
   });
+}
 
-  gsap.utils.toArray('.process-list li').forEach(item => {
-    gsap.from(item.querySelector('h3'), {
-      y: 12, clipPath: 'inset(0 0 24% 0)', duration: .5, ease: 'power2.out',
-      scrollTrigger: { trigger: item, start: 'top 89%', once: true }
+function chapterMotion(gsap, ScrollTrigger, desktop) {
+  const listeners = new AbortController();
+  const transitions = new Map();
+
+  gsap.utils.toArray('.chapter-title').forEach(title => {
+    gsap.from(title, {
+      y: 24, clipPath: 'inset(0 0 68% 0)', duration: .65, ease: 'power3.out',
+      scrollTrigger: { trigger: title, start: 'top 95%', once: true }
     });
   });
+
+  gsap.utils.toArray('.about-reel, .process-sequence').forEach(section => {
+    const frames = section.querySelectorAll('.scene-image, .process-sheet');
+    gsap.fromTo(frames, { yPercent: desktop ? -6 : -3, scale: 1.085 }, {
+      yPercent: desktop ? 6 : 3, scale: 1.085, ease: 'none',
+      scrollTrigger: { trigger: section, start: 'top bottom', end: 'bottom top', scrub: .6 }
+    });
+    section.addEventListener('portfolio-scene-cut', event => {
+      const panel = event.target;
+      const frame = panel.querySelector('.about-frame, .process-frame');
+      const text = panel.querySelector('p');
+      transitions.get(section)?.revert();
+      const cut = gsap.timeline({ defaults: { ease: 'power3.out' } })
+        .fromTo(frame, { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: .53, clearProps: 'clipPath' })
+        .fromTo(text, { opacity: .53, y: 9 }, { opacity: 1, y: 0, duration: .4, clearProps: 'opacity,transform' }, .16);
+      transitions.set(section, cut);
+      ScrollTrigger.refresh(true);
+    }, { signal: listeners.signal });
+  });
+
+  return () => {
+    listeners.abort();
+    transitions.forEach(transition => transition.revert());
+  };
 }
 
 function depthMotion(gsap, desktop) {
   const intensity = desktop ? 1 : .43;
   const scene = trigger => ({ trigger, start: 'top bottom', end: 'bottom top', scrub: .55 });
-  gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: scene('.design-floor') })
-    .fromTo('.design-backdrop', { y: 39 * intensity }, { y: -37 * intensity }, 0)
+  const design = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: scene('.design-floor') })
     .fromTo('.design-stack', { y: -22 * intensity }, { y: 23 * intensity }, 0);
-
-  if (!desktop) {
-    gsap.utils.toArray('.project-visual').forEach(visual => {
-      gsap.fromTo(visual.querySelector('img'), { y: 9 }, { y: -9, ease: 'none', scrollTrigger: scene(visual) });
-    });
-  }
+  if (desktop) design.fromTo('.design-backdrop', { y: 39 }, { y: -37 }, 0);
 
   gsap.fromTo('.quote-panel', { y: 19 * intensity }, {
     y: -13 * intensity, ease: 'none', scrollTrigger: scene('.contact')
@@ -250,6 +264,8 @@ function setupGallery(gsap, scroller) {
   let current = 0;
 
   stage.classList.add('gallery-motion');
+  viewport.scrollLeft = 0;
+  stage.dispatchEvent(new Event('gallery-mode'));
 
   const distance = () => Math.max(1, track.scrollWidth - viewport.clientWidth);
   const positions = () => cards.map(card => Math.min(card.offsetLeft - cards[0].offsetLeft, distance()) / distance());
@@ -270,6 +286,7 @@ function setupGallery(gsap, scroller) {
       end: () => `+=${distance()}`,
       pin: true,
       scrub: true,
+      refreshPriority: 1,
       invalidateOnRefresh: true,
       onUpdate: update,
       onRefresh: update
@@ -296,6 +313,13 @@ function setupGallery(gsap, scroller) {
     if (button.getAttribute('aria-disabled') === 'true') return;
     show(current + Number(button.dataset.step), 'smooth');
   }, listenerOptions));
+  viewport.addEventListener('keydown', event => {
+    if (event.target !== viewport) return;
+    const target = { ArrowLeft: current - 1, ArrowRight: current + 1, Home: 0, End: cards.length - 1 }[event.key];
+    if (target === undefined) return;
+    event.preventDefault();
+    show(Math.max(0, Math.min(cards.length - 1, target)), 'smooth');
+  }, listenerOptions);
 
   track.addEventListener('focusin', event => {
     const card = event.target.closest('.project');
@@ -309,6 +333,7 @@ function setupGallery(gsap, scroller) {
   return () => {
     listeners.abort();
     stage.classList.remove('gallery-motion');
+    stage.dispatchEvent(new Event('gallery-mode'));
   };
 }
 
@@ -336,13 +361,14 @@ function magneticButtons(gsap) {
 export function initMotion(gsap, ScrollTrigger, loadLenis) {
   if (!gsap || !ScrollTrigger) return;
   gsap.registerPlugin(ScrollTrigger);
+  ScrollTrigger.config({ ignoreMobileResize: true });
 
   const media = gsap.matchMedia();
   media.add({
     desktop: '(min-width: 1000px) and (min-height: 640px)',
     collage: '(min-width: 1100px)',
     finePointer: '(any-hover: hover) and (any-pointer: fine)',
-    swipeGallery: swipeGalleryQuery,
+    galleryFits: '(min-height: 520px)',
     animate: '(prefers-reduced-motion: no-preference)'
   }, ({ conditions }) => {
     if (!conditions.animate) return;
@@ -353,14 +379,16 @@ export function initMotion(gsap, ScrollTrigger, loadLenis) {
 
     const scroller = conditions.desktop && conditions.finePointer ? smoothScroll(gsap, ScrollTrigger, loadLenis) : null;
     const stopHero = heroMotion(gsap, conditions.desktop);
+    const stopGallery = conditions.galleryFits ? setupGallery(gsap, scroller) : null;
     editorialMotion(gsap, conditions.desktop);
+    const stopChapters = chapterMotion(gsap, ScrollTrigger, conditions.desktop);
     depthMotion(gsap, conditions.desktop);
-    const stopGallery = !conditions.swipeGallery ? setupGallery(gsap, scroller) : null;
     const stopCollage = conditions.collage ? skillsCollage(gsap, ScrollTrigger) : null;
     const stopMagnets = conditions.finePointer ? magneticButtons(gsap) : null;
     return () => {
       stopHero();
       stopGallery?.();
+      stopChapters();
       stopCollage?.();
       stopMagnets?.();
       scroller?.destroy();

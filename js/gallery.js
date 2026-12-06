@@ -32,13 +32,17 @@ export function setupSwipeGallery() {
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   let current = 0;
 
+  function canSwipe() {
+    return swipe.matches && !stage.classList.contains('gallery-motion');
+  }
+
   function stops() {
     const start = cards[0].offsetLeft;
     return cards.map(card => card.offsetLeft - start);
   }
 
   function update() {
-    if (!swipe.matches) return;
+    if (!canSwipe()) return;
     const positions = stops();
     current = closestProject(positions, viewport.scrollLeft);
     const progress = viewport.scrollLeft / Math.max(1, positions.at(-1));
@@ -64,14 +68,15 @@ export function setupSwipeGallery() {
   }
 
   stage.querySelector('.gallery-controls').hidden = false;
+  stage.addEventListener('gallery-mode', adapt);
   viewport.addEventListener('scroll', update, { passive: true });
   swipe.addEventListener('change', adapt);
   if ('ResizeObserver' in window) new ResizeObserver(update).observe(viewport);
   buttons.forEach(button => button.addEventListener('click', () => {
-    if (swipe.matches && button.getAttribute('aria-disabled') !== 'true') goTo(current + Number(button.dataset.step));
+    if (canSwipe() && button.getAttribute('aria-disabled') !== 'true') goTo(current + Number(button.dataset.step));
   }));
   viewport.addEventListener('keydown', event => {
-    if (!swipe.matches || event.target !== viewport) return;
+    if (!canSwipe() || event.target !== viewport) return;
     const target = { ArrowLeft: current - 1, ArrowRight: current + 1, Home: 0, End: cards.length - 1 }[event.key];
     if (target === undefined) return;
     event.preventDefault();

@@ -27,7 +27,7 @@
   <meta name="twitter:image" content="https://www.lucianofvital.com.br/assets/obra/compartilhar.jpg?v=4">
   <meta name="twitter:image:alt" content="Retrato de Luciano com a manchete Design. Código. Poesia.">
   <link rel="preload" href="assets/fonts/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v=5">
+  <link rel="stylesheet" href="css/style.css?v=6">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -46,21 +46,24 @@
     "knowsAbout": ["Design gráfico", "Web design", "Desenvolvimento front-end", "Motion design", "Design editorial"]
   }
   </script>
-  <link rel="stylesheet" href="css/landing.css?v=5">
+  <link rel="stylesheet" href="css/landing.css?v=6">
   <script>
-    if (!location.hash && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
-      try {
-        if (!sessionStorage.getItem('lv-film-seen')) document.documentElement.classList.add('has-opening');
-      } catch {}
+    if (location.hash) {
+      document.documentElement.classList.add('initial-anchor');
+      addEventListener('load', () => document.documentElement.classList.remove('initial-anchor'), { once: true });
+    } else if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+      let seen = false;
+      try { seen = Boolean(sessionStorage.getItem('lv-opening-seen')); } catch {}
+      if (!seen) document.documentElement.classList.add('has-opening');
     }
   </script>
-  <script src="js/intro.js?v=4" defer></script>
-  <script src="js/script.js?v=5" type="module"></script>
+  <script src="js/intro.js?v=6" defer></script>
+  <script src="js/script.js?v=6" type="module"></script>
 </head>
 <body id="topo" class="page-landing">
-  <div class="opening" aria-label="Abertura do portfólio">
+  <div class="opening" role="dialog" aria-modal="true" aria-label="Abertura do portfólio">
     <div class="opening-center">
-      <p class="opening-name display">Luciano F. Vital<span>.</span></p>
+      <p class="opening-name display">Luciano <span class="opening-surname">F. Vital<span>.</span></span></p>
       <div class="opening-line" aria-hidden="true"><span></span></div>
       <span class="opening-count label" aria-hidden="true">000</span>
     </div>
@@ -170,7 +173,7 @@
           <a class="text-link" href="#contato">Pedir orçamento de design <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#right"></use></svg></a>
         </div>
         <div class="design-floor">
-          <h2 class="design-backdrop display" id="design-title"><span>Design</span><span>gráfico.</span></h2>
+          <h2 class="design-backdrop display" id="design-title"><span>Design</span> <span>gráfico.</span></h2>
           <div class="design-stack">
             <figure class="design-card" data-position="active" id="peca-banca">
               <a class="design-piece" href="assets/obra/design-banca.webp">
@@ -234,7 +237,7 @@
       <div class="work-stage" data-gallery>
         <div class="shell gallery-inner">
           <div class="gallery-controls" hidden>
-            <p class="gallery-hint label">Deslize para ver mais</p>
+            <p class="gallery-hint label"><span class="gallery-hint-pin">Role para avançar <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#down"></use></svg></span><span class="gallery-hint-swipe">Deslize para o lado</span></p>
             <div class="gallery-meter" aria-hidden="true"><span></span></div>
             <div class="gallery-buttons">
               <button type="button" data-step="-1" aria-label="Projeto anterior"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#left"></use></svg></button>
@@ -267,34 +270,81 @@
 
     </section>
 
-    <section class="about paper grain" id="sobre" aria-labelledby="about-title">
-      <div class="shell about-grid">
+    <section class="about grain" id="sobre" aria-labelledby="about-title">
+      <div class="shell about-spread">
         <div class="about-copy">
-          <p class="label kicker">Sobre / território criativo</p>
-          <h2 class="display section-title" id="about-title">Quem faz <span>o trabalho.</span></h2>
+          <p class="label kicker">Sobre</p>
+          <h2 class="display section-title chapter-title" id="about-title">Quem faz <span>o trabalho.</span></h2>
           <p>Sou Luciano F. Vital, designer e desenvolvedor front-end do Recife. Trabalho com pequenos negócios, marcas independentes e projetos culturais.</p>
-          <p>Da primeira ideia à publicação, cuido do visual e do código. O zine, o lambe-lambe e a poesia do Alto José do Pinho também fazem parte da maneira como penso uma página.</p>
+          <a class="text-link" href="#processo">Conheça meu processo <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#down"></use></svg></a>
         </div>
-        <figure class="about-art">
-          <div class="about-backing grain" aria-hidden="true"></div>
-          <div class="about-type display" aria-hidden="true">RECIFE</div>
-          <img class="about-photo" src="assets/obra/luciano-arquivo.webp" alt="Luciano F. Vital diante de uma parede clara" width="720" height="900" loading="lazy" decoding="async">
-          <figcaption class="label about-note">Luciano F. Vital<br><strong>Recife, Pernambuco</strong></figcaption>
-        </figure>
+        <div class="about-reel" data-scene-selector>
+          <div class="scene-switches" role="group" aria-label="Quadros sobre Luciano" hidden>
+            <button type="button" aria-pressed="true" aria-controls="sobre-oficio">O ofício</button>
+            <button type="button" aria-pressed="false" aria-controls="sobre-territorio">O território</button>
+          </div>
+          <div class="about-scenes">
+            <article class="about-cue" id="sobre-oficio" data-scene-panel>
+              <figure class="about-frame about-frame-portrait">
+                <img class="scene-image" src="assets/obra/luciano-arquivo.webp" alt="Luciano F. Vital, com camisa estampada, diante de uma parede clara" width="720" height="900" loading="lazy" decoding="async">
+                <figcaption class="display">Do papel<br>ao código.</figcaption>
+              </figure>
+              <p>Cuido da direção de arte e do código, da primeira ideia à publicação.</p>
+            </article>
+            <article class="about-cue" id="sobre-territorio" data-scene-panel>
+              <figure class="about-frame about-frame-city">
+                <img class="scene-image" src="assets/obra/paisagem-720.webp" alt="Ilustração de uma ladeira do Recife ao anoitecer" width="720" height="405" loading="lazy" decoding="async">
+                <figcaption class="display">Alto José<br>do Pinho.</figcaption>
+              </figure>
+              <p>A poesia do Alto José do Pinho, o zine e o lambe-lambe influenciam o jeito como penso uma página.</p>
+            </article>
+          </div>
+        </div>
       </div>
     </section>
 
     <section class="process paper grain" id="processo" aria-labelledby="process-title">
       <div class="shell">
         <div class="section-heading">
-          <div><p class="label kicker">Processo de trabalho</p><h2 class="display section-title" id="process-title">Da escuta<br>à entrega.</h2></div>
+          <div><p class="label kicker">Processo de trabalho</p><h2 class="display section-title chapter-title" id="process-title">Da escuta<br>à entrega.</h2></div>
           <p>Tu me conta o que precisa, eu proponho um caminho e a gente combina as etapas antes de começar.</p>
         </div>
-        <ol class="process-list">
-          <li><span class="label">01</span><h3 class="display">Escutar</h3><p>Entendo teu momento e o que o projeto precisa resolver.</p></li>
-          <li><span class="label">02</span><h3 class="display">Criar</h3><p>Desenho a direção visual e a estrutura da experiência.</p></li>
-          <li><span class="label">03</span><h3 class="display">Entregar</h3><p>Organizo os arquivos e oriento a publicação ou produção.</p></li>
-        </ol>
+        <div class="process-sequence" data-scene-selector>
+          <div class="scene-switches" role="group" aria-label="Etapas do processo" hidden>
+            <button type="button" aria-pressed="true" aria-controls="processo-escutar"><span class="label">01</span> Escutar</button>
+            <button type="button" aria-pressed="false" aria-controls="processo-criar"><span class="label">02</span> Criar</button>
+            <button type="button" aria-pressed="false" aria-controls="processo-entregar"><span class="label">03</span> Entregar</button>
+          </div>
+          <ol class="process-scenes">
+            <li class="process-cue" id="processo-escutar" data-scene-panel>
+              <div class="process-copy">
+                <h3 class="display">Escutar.</h3>
+                <p>A gente conversa sobre teu negócio, o público e o que precisa acontecer depois que a pessoa vê a peça ou entra no site. Daí saem o briefing, o escopo e o prazo.</p>
+              </div>
+              <div class="process-frame process-frame-brief" aria-hidden="true">
+                <div class="process-sheet grain"><span class="label">Briefing</span><strong class="display">Objetivo<br>Público<br>Prazo</strong></div>
+              </div>
+            </li>
+            <li class="process-cue" id="processo-criar" data-scene-panel>
+              <div class="process-copy">
+                <h3 class="display">Criar.</h3>
+                <p>Transformo o briefing em direção visual. Tu acompanha a primeira proposta e a gente ajusta o que for preciso antes da produção.</p>
+              </div>
+              <div class="process-frame process-frame-art" aria-hidden="true">
+                <img class="scene-image" src="assets/obra/design-sites.webp" alt="" width="640" height="960" loading="lazy" decoding="async">
+              </div>
+            </li>
+            <li class="process-cue" id="processo-entregar" data-scene-panel>
+              <div class="process-copy">
+                <h3 class="display">Entregar.</h3>
+                <p>Reviso os detalhes, preparo os arquivos no formato combinado e oriento a publicação ou a produção da peça.</p>
+              </div>
+              <div class="process-frame process-frame-site" aria-hidden="true">
+                <img class="scene-image" src="assets/obra/site-vitrine.webp" alt="" width="1123" height="920" loading="lazy" decoding="async">
+              </div>
+            </li>
+          </ol>
+        </div>
         <div class="faq" id="faq">
           <h3 class="display">Antes de começar</h3>
           <div>
