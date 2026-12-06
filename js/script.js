@@ -1,4 +1,5 @@
 import { setupWebsitePreview } from './preview.js';
+import { setupSwipeGallery } from './gallery.js?v=5';
 
 const page = document.documentElement;
 const wideNavigation = matchMedia('(min-width: 700px)');
@@ -6,47 +7,72 @@ const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
 function setupNavigation() {
   const toggle = document.querySelector('.menu-toggle');
+  const label = toggle.querySelector('.menu-label');
+  const signature = document.querySelector('.masthead .signature');
   const menu = document.querySelector('#menu');
+  const items = [...menu.querySelectorAll('a')];
+  const controls = [signature, toggle, ...items];
+  const background = document.querySelectorAll('main, .site-footer, .skip, .floating-contact');
+  let open = false;
 
-  function setMenu(open) {
+  function setMenu(next) {
+    open = next;
+    page.classList.toggle('menu-open', open);
     menu.classList.toggle('is-open', open);
+    menu.inert = !wideNavigation.matches && !open;
+    background.forEach(item => { item.inert = open; });
     toggle.setAttribute('aria-expanded', String(open));
+    label.textContent = open ? 'Fechar' : 'Menu';
   }
 
   function adaptMenu() {
-    if (wideNavigation.matches && document.activeElement === toggle) {
-      menu.querySelector('a').focus();
-    }
-    if (!wideNavigation.matches && menu.contains(document.activeElement)) {
-      setMenu(true);
-    } else {
+    const focused = document.activeElement;
+    if (wideNavigation.matches) {
       setMenu(false);
+      if (focused === toggle) items[0].focus({ preventScroll: true });
+      toggle.hidden = true;
+      return;
     }
-    toggle.hidden = wideNavigation.matches;
+    toggle.hidden = false;
+    if (menu.contains(focused)) toggle.focus({ preventScroll: true });
+    setMenu(false);
   }
 
   page.classList.add('enhanced');
   adaptMenu();
   wideNavigation.addEventListener('change', adaptMenu);
-  toggle.addEventListener('click', () => setMenu(toggle.getAttribute('aria-expanded') === 'false'));
-  menu.addEventListener('click', event => {
+  toggle.addEventListener('click', () => {
+    setMenu(!open);
+    if (open) items[0].focus({ preventScroll: true });
+    else toggle.focus({ preventScroll: true });
+  });
+  document.querySelector('.masthead').addEventListener('click', event => {
     const link = event.target.closest('a[href^="#"]');
-    if (!link || wideNavigation.matches) return;
+    if (!link || !open) return;
     setMenu(false);
     const section = document.getElementById(link.hash.slice(1));
-    if (section) {
+    if (section && section !== document.body) {
       section.tabIndex = -1;
       section.focus({ preventScroll: true });
     }
   });
   document.addEventListener('keydown', event => {
-    if (event.key !== 'Escape' || toggle.getAttribute('aria-expanded') === 'false') return;
-    setMenu(false);
-    toggle.focus();
+    if (!open) return;
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      setMenu(false);
+      toggle.focus({ preventScroll: true });
+    }
+    if (event.key !== 'Tab') return;
+    const index = controls.indexOf(document.activeElement);
+    if (index < 0 || (event.shiftKey ? index === 0 : index === controls.length - 1)) {
+      event.preventDefault();
+      controls[event.shiftKey ? controls.length - 1 : 0].focus();
+    }
   });
 
   if ('IntersectionObserver' in window) {
-    const links = new Map([...menu.querySelectorAll('a')].map(link => [link.hash.slice(1), link]));
+    const links = new Map(items.map(link => [link.hash.slice(1), link]));
     const observer = new IntersectionObserver(entries => {
       for (const entry of entries) {
         const link = links.get(entry.target.id);
@@ -60,6 +86,26 @@ function setupNavigation() {
     }, { rootMargin: '-20% 0px -62%' });
     links.forEach((_link, id) => observer.observe(document.getElementById(id)));
   }
+}
+
+function setupFilmBackground() {
+  const hero = document.querySelector('.film-hero');
+  const button = hero.querySelector('[data-film-toggle]');
+  const icon = button.querySelector('use');
+
+  function adapt() {
+    button.hidden = reducedMotion.matches;
+  }
+
+  adapt();
+  reducedMotion.addEventListener('change', adapt);
+  button.addEventListener('click', () => {
+    const paused = hero.classList.toggle('film-paused');
+    const action = paused ? 'Retomar movimento do fundo' : 'Pausar movimento do fundo';
+    icon.setAttribute('href', `assets/icons.svg?v=5#${paused ? 'play' : 'pause'}`);
+    button.setAttribute('aria-label', action);
+    button.title = action;
+  });
 }
 
 function setupContact() {
@@ -89,7 +135,10 @@ function setupFloatingContact() {
 
   const observer = new IntersectionObserver(entries => {
     for (const entry of entries) {
-      if (entry.target === hero) pastHero = !entry.isIntersecting && entry.boundingClientRect.bottom <= 0;
+      if (entry.target === hero) {
+        pastHero = !entry.isIntersecting && entry.boundingClientRect.bottom <= 0;
+        hero.classList.toggle('film-outside', !entry.isIntersecting);
+      }
       if (entry.target === footer) atFooter = entry.isIntersecting;
     }
     float.hidden = !pastHero || atFooter;
@@ -211,7 +260,7 @@ async function setupMotion() {
   } catch {
     return;
   }
-  const { initMotion } = await import('./motion.js?v=4');
+  const { initMotion } = await import('./motion.js?v=5');
   let lenisScript;
   initMotion(window.gsap, window.ScrollTrigger, () => lenisScript ??= loadScript('../assets/vendor/lenis.min.js'));
 }
@@ -220,6 +269,8 @@ setupWebsitePreview();
 
 if (document.querySelector('.hero')) {
   setupNavigation();
+  setupFilmBackground();
+  setupSwipeGallery();
   setupContact();
   setupFloatingContact();
   setupDesignReel();

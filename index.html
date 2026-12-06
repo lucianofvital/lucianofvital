@@ -9,8 +9,8 @@
   <meta name="author" content="Luciano F. Vital">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://www.lucianofvital.com.br/">
-  <link rel="icon" href="img/logo-icon.png" type="image/png">
-  <link rel="apple-touch-icon" href="assets/obra/icone-180.png">
+  <link rel="icon" href="assets/obra/lv-icone-48.png" type="image/png" sizes="48x48">
+  <link rel="apple-touch-icon" href="assets/obra/lv-icone-180.png" sizes="180x180">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:site_name" content="Luciano F. Vital">
@@ -27,7 +27,7 @@
   <meta name="twitter:image" content="https://www.lucianofvital.com.br/assets/obra/compartilhar.jpg?v=4">
   <meta name="twitter:image:alt" content="Retrato de Luciano com a manchete Design. Código. Poesia.">
   <link rel="preload" href="assets/fonts/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v=4">
+  <link rel="stylesheet" href="css/style.css?v=5">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -46,7 +46,7 @@
     "knowsAbout": ["Design gráfico", "Web design", "Desenvolvimento front-end", "Motion design", "Design editorial"]
   }
   </script>
-  <link rel="stylesheet" href="css/landing.css?v=4">
+  <link rel="stylesheet" href="css/landing.css?v=5">
   <script>
     if (!location.hash && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
       try {
@@ -55,7 +55,7 @@
     }
   </script>
   <script src="js/intro.js?v=4" defer></script>
-  <script src="js/script.js?v=4" type="module"></script>
+  <script src="js/script.js?v=5" type="module"></script>
 </head>
 <body id="topo" class="page-landing">
   <div class="opening" aria-label="Abertura do portfólio">
@@ -70,12 +70,12 @@
   <header class="masthead">
     <div class="shell masthead-inner">
       <a class="signature" href="#topo"><span class="monogram" aria-hidden="true">LV<span>.</span></span><span>Luciano F. Vital</span></a>
-      <button class="menu-toggle" type="button" aria-controls="menu" aria-expanded="false" hidden>Menu <span aria-hidden="true"></span></button>
+      <button class="menu-toggle" type="button" aria-controls="menu" aria-expanded="false" hidden><span class="menu-label">Menu</span><span class="menu-glyph" aria-hidden="true"></span></button>
       <nav class="main-nav" id="menu" aria-label="Navegação principal">
-        <a href="#servicos">Serviços</a>
-        <a href="#projetos">Projetos</a>
-        <a href="#design">Design</a>
-        <a class="nav-contact" href="#contato"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#chat"></use></svg> Pedir orçamento</a>
+        <a class="nav-section" href="#servicos">Serviços <svg class="icon nav-arrow" aria-hidden="true"><use href="assets/icons.svg#right"></use></svg></a>
+        <a class="nav-section" href="#projetos">Projetos <svg class="icon nav-arrow" aria-hidden="true"><use href="assets/icons.svg#right"></use></svg></a>
+        <a class="nav-section" href="#design">Design <svg class="icon nav-arrow" aria-hidden="true"><use href="assets/icons.svg#right"></use></svg></a>
+        <a class="nav-contact" href="#contato"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#chat"></use></svg> Pedir orçamento <svg class="icon nav-arrow" aria-hidden="true"><use href="assets/icons.svg#right"></use></svg></a>
       </nav>
     </div>
   </header>
@@ -85,7 +85,12 @@
       <div class="film-visuals" aria-hidden="true">
         <img class="film-landscape" src="assets/obra/paisagem-1440.webp" srcset="assets/obra/paisagem-720.webp 720w, assets/obra/paisagem-1440.webp 1440w" sizes="100vw" width="1440" height="810" alt="" fetchpriority="high" data-opening-asset>
         <img class="film-interface" src="assets/obra/marginalia.webp" width="1200" height="750" alt="" decoding="async">
-        <div class="film-type display"><span>Design Código Poesia</span><span>Código Poesia Design</span><span>Poesia Design Código</span><span>Design Código Poesia</span></div>
+        <div class="film-type display">
+          <div class="film-lane"><span>Design Código Poesia</span><span>Design Código Poesia</span></div>
+          <div class="film-lane"><span>Código Poesia Design</span><span>Código Poesia Design</span></div>
+          <div class="film-lane"><span>Poesia Design Código</span><span>Poesia Design Código</span></div>
+          <div class="film-lane"><span>Design Código Poesia</span><span>Design Código Poesia</span></div>
+        </div>
         <div class="film-glow"></div>
         <div class="film-grain grain"></div>
         <div class="film-curtain film-curtain-top"></div>
@@ -95,7 +100,12 @@
       <div class="shell film-shell">
         <div class="film-header">
           <p class="label film-credit">Luciano F. Vital · Recife, PE</p>
-          <button class="film-replay" type="button" data-replay-opening hidden>Rever abertura <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#right"></use></svg></button>
+          <div class="film-tools">
+            <button class="film-replay" type="button" data-replay-opening hidden>Rever abertura <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#right"></use></svg></button>
+            <button class="film-pause" type="button" data-film-toggle aria-label="Pausar movimento do fundo" title="Pausar movimento do fundo" hidden>
+              <svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=5#pause"></use></svg>
+            </button>
+          </div>
         </div>
         <div class="film-stage">
           <picture class="film-portrait">
@@ -224,6 +234,7 @@
       <div class="work-stage" data-gallery>
         <div class="shell gallery-inner">
           <div class="gallery-controls" hidden>
+            <p class="gallery-hint label">Deslize para ver mais</p>
             <div class="gallery-meter" aria-hidden="true"><span></span></div>
             <div class="gallery-buttons">
               <button type="button" data-step="-1" aria-label="Projeto anterior"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#left"></use></svg></button>
@@ -231,7 +242,7 @@
               <button type="button" data-step="1" aria-label="Próximo projeto"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#right"></use></svg></button>
             </div>
           </div>
-          <div class="gallery-window">
+          <div class="gallery-window" role="region" aria-label="Galeria de projetos" data-lenis-prevent-touch>
             <div class="work-track">
               <article class="project project-banca">
                 <a class="project-visual grain" href="projetos/banca-criativa.html" tabindex="-1" aria-hidden="true"><img src="assets/obra/banca.webp" alt="" width="1200" height="750" loading="lazy" decoding="async"></a>

@@ -1,3 +1,5 @@
+import { closestProject, projectControls, swipeGalleryQuery } from './gallery.js?v=5';
+
 function heroMotion(gsap, desktop) {
   const hero = document.querySelector('.film-hero');
   const words = [...hero.querySelectorAll('.film-word')];
@@ -243,30 +245,19 @@ function setupGallery(gsap, scroller) {
   const viewport = stage.querySelector('.gallery-window');
   const track = stage.querySelector('.work-track');
   const cards = [...track.children];
-  const controls = stage.querySelector('.gallery-controls');
-  const meter = stage.querySelector('.gallery-meter span');
-  const count = stage.querySelector('.gallery-count');
-  const buttons = [...stage.querySelectorAll('[data-step]')];
+  const { buttons, render } = projectControls(stage, cards.length);
   const listeners = new AbortController();
   let current = 0;
 
   stage.classList.add('gallery-motion');
-  controls.hidden = false;
 
   const distance = () => Math.max(1, track.scrollWidth - viewport.clientWidth);
-  const maxIndex = cards.length - 1;
   const positions = () => cards.map(card => Math.min(card.offsetLeft - cards[0].offsetLeft, distance()) / distance());
 
   function update(trigger) {
     const progress = trigger.progress;
-    const stops = positions();
-    current = stops.reduce((closest, stop, index) =>
-      Math.abs(stop - progress) <= Math.abs(stops[closest] - progress) ? index : closest, 0);
-    meter.style.transform = `scaleX(${progress})`;
-    const positionLabel = `${String(current + 1).padStart(2, '0')} / ${String(cards.length).padStart(2, '0')}`;
-    if (count.value !== positionLabel) count.value = positionLabel;
-    buttons[0].setAttribute('aria-disabled', String(current === 0));
-    buttons[1].setAttribute('aria-disabled', String(current === maxIndex));
+    current = closestProject(positions(), progress);
+    render(current, progress);
   }
 
   const tween = gsap.to(track, {
@@ -318,7 +309,6 @@ function setupGallery(gsap, scroller) {
   return () => {
     listeners.abort();
     stage.classList.remove('gallery-motion');
-    controls.hidden = true;
   };
 }
 
@@ -352,6 +342,7 @@ export function initMotion(gsap, ScrollTrigger, loadLenis) {
     desktop: '(min-width: 1000px) and (min-height: 640px)',
     collage: '(min-width: 1100px)',
     finePointer: '(any-hover: hover) and (any-pointer: fine)',
+    swipeGallery: swipeGalleryQuery,
     animate: '(prefers-reduced-motion: no-preference)'
   }, ({ conditions }) => {
     if (!conditions.animate) return;
@@ -364,7 +355,7 @@ export function initMotion(gsap, ScrollTrigger, loadLenis) {
     const stopHero = heroMotion(gsap, conditions.desktop);
     editorialMotion(gsap, conditions.desktop);
     depthMotion(gsap, conditions.desktop);
-    const stopGallery = conditions.desktop ? setupGallery(gsap, scroller) : null;
+    const stopGallery = !conditions.swipeGallery ? setupGallery(gsap, scroller) : null;
     const stopCollage = conditions.collage ? skillsCollage(gsap, ScrollTrigger) : null;
     const stopMagnets = conditions.finePointer ? magneticButtons(gsap) : null;
     return () => {
