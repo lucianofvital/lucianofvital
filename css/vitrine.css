@@ -1,0 +1,107 @@
+.poster, .custom { background-color: var(--paper); color: var(--ink); overflow: clip; }
+.cover { position: relative; isolation: isolate; padding-block: clamp(3rem,5vw,6rem); }
+.byline, .portrait span {
+  display: flex; align-items: center; gap: .75rem;
+  font: bold .82rem var(--mono); text-transform: uppercase; letter-spacing: .06em;
+}
+.byline span { color: var(--accent-text); }
+.poster h1, .spread h3, .offer h3 {
+  font: 800 min(10vw,10.4rem)/.96 var(--display);
+  letter-spacing: -.04em; text-transform: uppercase;
+}
+.poster h1 { margin: .27em 0; }
+.poster b, .edition h2 span, .spread .label { color: var(--orange); }
+.pitch { font-size: clamp(1.05rem,1.5vw,1.5rem); max-width: min(40vw,35ch); line-height: 1.4; }
+.portrait { position: absolute; z-index: -1; width: 40%; right: 0; bottom: 0; }
+.portrait img { width: 100%; }
+.portrait::before {
+  content: ''; position: absolute; z-index: -1; inset: 6% 3% auto -4%;
+  aspect-ratio: 1; background: var(--orange); border-radius: 50%;
+}
+.portrait::after {
+  content: ''; position: absolute; inset: 0; background: url(../assets/obra/grao.webp); mix-blend-mode: multiply; opacity: .52;
+}
+.portrait span {
+  position: absolute; bottom: 13%; right: 16%; padding: .75em 1em;
+  background: var(--ink); color: var(--paper); transform: rotate(-7deg); font-size: clamp(.72rem,1.15vw,1.35rem);
+}
+.portrait svg { position: absolute; width: 25%; left: -16%; bottom: 30%; transform: rotate(-19deg); }
+.choices { display: flex; gap: .65rem; margin-top: 1.65rem; flex-wrap: wrap; }
+.choices a {
+  display: inline-flex; align-items: center; justify-content: center; gap: 1em;
+  padding: .85em 1.45em; min-height: 48px; font-weight: 700; text-decoration: none;
+  border: 1.5px solid currentColor; font-size: clamp(.84rem,1.12vw,1.1rem);
+}
+.choices span { font-size: 1.35em; line-height: 1; }
+.choices a:last-child, .pick button[aria-pressed=true] { background: var(--orange); color: var(--ink); border-color: var(--orange); }
+.choices a:hover, .offer:hover h3, .also a:hover { text-decoration: underline; }
+.page-landing :focus-visible { outline: 3px solid white; outline-offset: 2px; box-shadow: 0 0 0 6px #171717; }
+.edition, .offers, .custom { padding-block: clamp(3rem,5.4vw,6rem); }
+.edition h2, .offers h2, .custom h2 { font-size: clamp(3.1rem,6.5vw,7rem); line-height: .9; letter-spacing: -.035em; }
+.pick { display: grid; grid-template-columns: repeat(3,1fr); margin-top: 2.25rem; }
+.pick button {
+  background: transparent; border: 1px solid #716d64; min-height: 56px;
+  font: 800 clamp(1rem,2vw,2rem)/1 var(--display); text-transform: uppercase;
+}
+.pick small { font: bold .8rem var(--mono); margin-right: .75em; }
+.spread { display: grid; grid-template-columns: 55% 1fr; align-items: center; gap: 5%; margin-top: 3rem; }
+.spread figure { position: relative; padding: 0 9% 5% 0; }
+.spread img:last-child { position: absolute; bottom: 0; right: 0; width: 23%; border: 3px solid var(--ink); box-shadow: -5px 8px 20px #0004; }
+.spread h3 { font-size: clamp(3rem,5vw,6rem); margin: .26em 0; }
+.spread p:not(.label), .custom p { max-width: 46ch; margin-top: 1rem; }
+.offers h2 { margin: .22em 0 .5em; }
+.offer { display: grid; align-items: center; grid-template-columns: 33% 42% auto; border-top: 1px solid; padding-block: 1.6rem; text-decoration: none; }
+.offer strong { text-align: right; }
+.offer h3 { font-size: clamp(1.7rem,2.5vw,3rem); line-height: 1; }
+.also { padding-top: 1rem; border-top: 1px solid; }
+.also a { font-weight: 700; text-underline-offset: .2em; }
+.custom .shell { display: grid; grid-template-columns: 1fr 1fr; align-items: center; }
+@media(max-width: 980px) {
+  .spread, .custom .shell, .offer { grid-template-columns: 1fr; gap: .85rem; }
+  .offer strong { text-align: left; color: var(--accent-text); }
+  .spread p:not(.label) { max-width: 65ch; }
+  .spread { margin-top: 1.5rem; }
+  .spread figure { max-width: 38rem; }
+  .pick small { display: block; margin: 0 0 .3rem; }
+  .pick button { padding: .6em .1em; }
+}
+@media(max-width: 699px) {
+  .cover { display: flex; flex-direction: column; padding-block: 1.6rem 0; }
+  .byline { font-size: .72rem; gap: .5rem; }
+  .poster h1 { font-size: 17vw; margin: .29em 0; }
+  .pitch { max-width: 36ch; font-size: 1rem; }
+  .choices { gap: .4rem; margin-top: 1.15rem; }
+  .choices a { padding: .65em .5em; flex: 1 auto; gap: .5em; }
+  .portrait { order: 1; position: relative; width: 75%; margin: 1.55rem 0 0 auto; height: 68vw; overflow: visible; }
+  .portrait span { bottom: 12%; right: 43%; white-space: nowrap; }
+  .portrait svg { left: -26%; bottom: 47%; width: 32%; transform: rotate(-42deg); }
+  .portrait img { position: absolute; width: 100%; right: calc(-1 * var(--gutter)); }
+  .portrait::before { inset: 4% -6% auto -2%; }
+  .portrait::after { right: calc(-1 * var(--gutter)); }
+  .spread .label { font-size: .68rem; }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .poster h1, .spread figure { animation: uncover .56s cubic-bezier(.2,.65,.2,1); }
+  .portrait img, .spread h3 { animation: settle .5s ease-out; }
+  .choices a { transition: transform .18s; }
+  .choices a:hover { transform: translateY(-3px); }
+}
+@keyframes uncover { from { clip-path: inset(0 0 85% 0); } to { clip-path: inset(0); } }
+@keyframes settle { from { transform: translateY(18px); opacity: .55; } }
+
+.choices svg, .offer svg { width: 1em; height: 1em; vertical-align: -.12em; }
+
+/* As ofertas e os projetos já têm contato direto em telas estreitas. */
+@media(max-width: 980px) {
+  .page-landing .floating-contact { display: none; }
+}
+
+@supports (animation-timeline: view()) {
+  @media(min-width: 1000px) and (prefers-reduced-motion: no-preference) {
+    .design-backdrop {
+      animation: print-depth linear both;
+      animation-timeline: view();
+    }
+  }
+}
+@keyframes print-depth { from { translate: 0 2rem; } to { translate: 0 -2rem; } }

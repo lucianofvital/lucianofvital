@@ -1,5 +1,5 @@
 import { setupWebsitePreview } from './preview.js';
-import { setupSwipeGallery } from './gallery.js?v=6';
+
 
 const page = document.documentElement;
 const wideNavigation = matchMedia('(min-width: 700px)');
@@ -88,24 +88,32 @@ function setupNavigation() {
   }
 }
 
-function setupFilmBackground() {
-  const hero = document.querySelector('.film-hero');
-  const button = hero.querySelector('[data-film-toggle]');
-  const icon = button.querySelector('use');
-
-  function adapt() {
-    button.hidden = reducedMotion.matches;
+function setupShowcase() {
+  const picker = document.querySelector('.pick');
+  const buttons = [...picker.querySelectorAll('button')];
+  function select(active, requested = false) {
+    for (const button of buttons) {
+      const panel = document.getElementById(button.getAttribute('aria-controls'));
+      if (requested && active === button) {
+        panel.querySelectorAll('img').forEach(image => { image.loading = 'eager'; });
+      }
+      panel.hidden = active !== button;
+      button.setAttribute('aria-pressed', String(!panel.hidden));
+    }
   }
+  buttons.forEach(button => button.addEventListener('click', () => select(button, true)));
+  select(buttons.find(button => '#' + button.getAttribute('aria-controls') === location.hash) || buttons[0]);
+  picker.hidden = false;
+}
 
-  adapt();
-  reducedMotion.addEventListener('change', adapt);
-  button.addEventListener('click', () => {
-    const paused = hero.classList.toggle('film-paused');
-    const action = paused ? 'Retomar movimento do fundo' : 'Pausar movimento do fundo';
-    icon.setAttribute('href', `assets/icons.svg?v=5#${paused ? 'play' : 'pause'}`);
-    button.setAttribute('aria-label', action);
-    button.title = action;
-  });
+function setupQuotes() {
+  const base = document.querySelector('#whatsapp').href.split('?')[0];
+  for (const link of document.querySelectorAll('[data-service], [data-case], [data-monthly], [data-floating-contact]')) {
+    let message = `Olá, Luciano! Conheci teu trabalho pelo portfólio e gostaria de solicitar um orçamento para ${link.dataset.service || 'meu projeto'}.`;
+    if (link.dataset.case) message = `Olá, Luciano! Vi o projeto ${link.dataset.case} no teu portfólio e gostaria de criar algo parecido para meu negócio.`;
+    if (link.hasAttribute('data-monthly')) message = 'Olá, Luciano! Tenho interesse em contratar um serviço mensal de design. Podemos conversar?';
+    link.href = base + '?text=' + encodeURIComponent(message);
+  }
 }
 
 function setupSceneSelectors() {
@@ -170,7 +178,7 @@ function setupContact() {
 function setupFloatingContact() {
   if (!('IntersectionObserver' in window)) return;
   const float = document.querySelector('[data-floating-contact]');
-  const hero = document.querySelector('.hero');
+  const hero = document.querySelector('.poster');
   const footer = document.querySelector('.site-footer');
   let pastHero = false;
   let atFooter = false;
@@ -307,18 +315,16 @@ async function setupMotion() {
   initMotion(window.gsap, window.ScrollTrigger, () => lenisScript ??= loadScript('../assets/vendor/lenis.min.js'));
 }
 
-setupWebsitePreview();
-
-if (document.querySelector('.hero')) {
+if (document.querySelector('.poster')) {
   setupNavigation();
-  setupFilmBackground();
-  setupSwipeGallery();
+  setupQuotes();
+  setupShowcase();
   setupSceneSelectors();
   setupContact();
   setupFloatingContact();
   setupDesignReel();
 } else {
+  setupWebsitePreview();
   setupCasePreview();
+  setupMotion();
 }
-
-setupMotion();
