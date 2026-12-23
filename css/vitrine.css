@@ -105,3 +105,11 @@
   }
 }
 @keyframes print-depth { from { translate: 0 2rem; } to { translate: 0 -2rem; } }
+
+
+/* Retorno contextual para quem chegou pelo estúdio. */
+.banca-return:not([hidden]){position:fixed;z-index:15;bottom:calc(16px + env(safe-area-inset-bottom,0px));left:16px;display:flex;align-items:center;gap:9px;max-width:calc(100vw - 32px);padding:9px 14px 9px 9px;border:2px solid var(--ink);box-shadow:4px 4px var(--orange);border-radius:26px;background:var(--paper);color:var(--ink);font:700 13px/1.2 Inter,Arial,sans-serif;text-decoration:none;min-height:50px}
+.banca-return img{display:block;flex:none}
+.banca-return:hover{text-decoration:underline}
+.menu-open .banca-return{visibility:hidden}
+@media(max-width:699px){.banca-return:not([hidden]){bottom:calc(12px + env(safe-area-inset-bottom,0px));left:12px}}
