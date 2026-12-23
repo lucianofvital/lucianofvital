@@ -4,6 +4,13 @@ import { setupWebsitePreview } from './preview.js';
 const page = document.documentElement;
 const wideNavigation = matchMedia('(min-width: 700px)');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const bancaReturn = document.querySelector('[data-banca-return]');
+const bancaParams = new URLSearchParams(location.search);
+if (bancaReturn && bancaParams.get('origem') === 'banca') {
+  const section = bancaParams.get('retorno');
+  if (section === 'quem-faz' || section === 'rodape') bancaReturn.hash = section;
+  bancaReturn.hidden = false;
+}
 
 function setupNavigation() {
   const toggle = document.querySelector('.menu-toggle');
@@ -12,7 +19,7 @@ function setupNavigation() {
   const menu = document.querySelector('#menu');
   const items = [...menu.querySelectorAll('a')];
   const controls = [signature, toggle, ...items];
-  const background = document.querySelectorAll('main, .site-footer, .skip, .floating-contact');
+  const background = document.querySelectorAll('main, .site-footer, .skip, .floating-contact, .banca-return');
   let open = false;
 
   function setMenu(next) {

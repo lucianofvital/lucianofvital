@@ -26,10 +26,10 @@
   <meta name="twitter:image:alt" content="Banca Criativa: O sabor é teu. A divulgação é com a Banca.">
   <link rel="preload" href="../assets/fonts/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=3">
   <script defer src="../assets/vendor/gsap.min.js"></script>
   <script defer src="../assets/vendor/ScrollTrigger.min.js"></script>
-  <script type="module" src="vitrine.js"></script>
+  <script type="module" src="vitrine.js?v=3"></script>
 </head>
 <body id="topo">
 <div class="viewport">
@@ -130,7 +130,7 @@
   </article>
   <article class="produto" id="cardapios">
    <div class="amostra celular" aria-hidden="true"><div><img src="media/mesa-da-rua.png" alt="" loading="lazy"></div></div>
-   <div><h4>Cardápio navegável</h4><p>Abre no celular por link ou QR Code. Tu escolhe logo, categorias, fotos, preços e detalhes. O cliente monta o pedido e leva a mensagem pro WhatsApp. <a href="#exemplo">Testar a demonstração</a></p>
+   <div><h4>Cardápio navegável</h4><p>Abre no celular por link ou QR Code. Tu escolhe logo, categorias, fotos, preços e detalhes. O cliente monta o pedido e leva a mensagem pro WhatsApp. <a href="https://lucianofvital.github.io/banca-cardapio/" target="_blank" rel="noopener" data-open-cardapio>Testar a demonstração</a></p>
     <div class="pedir"><a href="https://wa.me/5581995923434?text=Oi%2C%20Luciano%21%20Vim%20pelo%20site%20da%20Banca%20Criativa%20e%20queria%20um%20or%C3%A7amento%20para%20Card%C3%A1pio%20naveg%C3%A1vel." aria-label="Orçar Cardápio navegável no WhatsApp">Orçar <svg class="arrow" aria-hidden="true" viewBox="0 0 18 18"><path d="M3 15 15 3M4 3h11v11" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
     <label hidden><input type="checkbox" value="Cardápio navegável"> Juntar à lista<span class="bc-sr"> — Cardápio navegável</span></label></div>
    </div>
@@ -308,12 +308,17 @@
           <p class="bc-note">No Mesa da Rua, tu escolhe a variação e a quantidade e confere uma mensagem de teste. Nenhum pedido real é enviado.</p>
           <div class="bc-actions">
             <a class="bc-button" href="https://wa.me/5581995923434?text=Oi%2C%20Luciano%21%20Vi%20o%20Mesa%20da%20Rua%20no%20site%20da%20Banca%20e%20queria%20um%20or%C3%A7amento%20de%20card%C3%A1pio%20digital%20pro%20meu%20neg%C3%B3cio.">Quero um assim <span aria-hidden="true"><svg class="arrow" aria-hidden="true" viewBox="0 0 18 18"><path d="M3 15 15 3M4 3h11v11" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></a>
-            <a class="bc-link" href="https://lucianofvital.github.io/banca-cardapio/" target="_blank" rel="noopener">Testar cardápio <span aria-hidden="true"><svg class="arrow" aria-hidden="true" viewBox="0 0 18 18"><path d="M3 15 15 3M4 3h11v11" fill="none" stroke="currentColor" stroke-width="2"/></svg></span> <span class="bc-sr">(abre em outra aba)</span></a>
+            <a class="bc-link demo-open" href="https://lucianofvital.github.io/banca-cardapio/" target="_blank" rel="noopener" data-open-cardapio>Abrir cardápio em tela cheia <span aria-hidden="true"><svg class="arrow" aria-hidden="true" viewBox="0 0 18 18"><path d="M3 15 15 3M4 3h11v11" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></a>
           </div>
         </div>
         <figure class="bc-menu-shot">
-          <img src="media/mesa-da-rua.png" width="390" height="744" alt="Captura do cardápio Mesa da Rua no celular, com categorias, busca, fotos, preços ilustrativos e botão Ver e pedir." loading="lazy" decoding="async">
-          <figcaption>Mesa da Rua · captura da demonstração</figcaption>
+          <div class="demo-phone">
+            <div class="demo-phone-screen">
+              <img class="demo-still" src="media/mesa-da-rua.png" width="390" height="744" alt="Captura do cardápio Mesa da Rua no celular, com categorias, busca, fotos, preços ilustrativos e botão Ver e pedir." loading="lazy" decoding="async">
+              <iframe class="demo-live" title="Cardápio Mesa da Rua interativo" data-src="https://lucianofvital.github.io/banca-cardapio/" allow="clipboard-write" hidden></iframe>
+            </div>
+          </div>
+          <figcaption><span class="demo-caption">Mesa da Rua · captura da demonstração</span></figcaption>
         </figure>
       </div>
     </section>
@@ -341,7 +346,19 @@
   <li>Entrega<p>Enviamos os arquivos, publicamos o cardápio ou organizamos a entrega dos impressos, como combinado.</p></li>
  </ol>
  <p>Antes de imprimir, conferimos o endereço do QR Code e testamos a leitura e a página que abre no celular.</p>
- <div class="about"><div><p class="tag">06 / Quem faz</p><h3>Luciano F. Vital</h3></div><p>Sou designer gráfico no Recife e tô à frente da Banca Criativa. Trabalho com negócios locais de alimentação, do anúncio do almoço ao cardápio da casa. Tu fala direto comigo do começo à entrega.</p></div>
+ <section class="about about-portfolio" id="quem-faz" aria-labelledby="quem-faz-title">
+  <div>
+   <p class="tag">06 / Quem faz</p>
+   <h3 id="quem-faz-title">Luciano F. Vital</h3>
+   <p>Sou designer gráfico e desenvolvedor front-end no Recife. Tô à frente da Banca Criativa e trabalho com negócios locais de alimentação, do anúncio do almoço ao cardápio da casa. Tu fala direto comigo do começo à entrega.</p>
+   <p>Conhece também meus projetos de design, sites e experiências digitais.</p>
+   <a class="bc-button" href="../?origem=banca&amp;retorno=quem-faz">Conhecer meu portfólio <span aria-hidden="true">↗</span></a>
+  </div>
+  <a class="portfolio-preview" href="../?origem=banca&amp;retorno=quem-faz" aria-label="Abrir portfólio de Luciano F. Vital">
+   <img src="media/portfolio.jpg" width="1100" height="708" alt="Prévia real do portfólio de Luciano: fotografia em preto e branco e título Design. Sites. Experiências digitais." loading="lazy" decoding="async">
+   <span>lucianofvital.com.br <span aria-hidden="true">↗</span></span>
+  </a>
+ </section>
  <div id="duvidas"><p class="tag">07 / Perguntas frequentes</p><h2>Alguma dúvida<span>?</span></h2>
   <details><summary>Quanto tempo leva?</summary><p>Depende das peças, dos arquivos disponíveis e da produção. A gente confirma o prazo no orçamento.</p></details>
   <details><summary>Quais arquivos vou receber?</summary><p>A gente combina os formatos pra tela ou gráfica antes de começar. Se precisar de editáveis, avisa ao pedir o orçamento.</p></details>
@@ -366,11 +383,11 @@
       </div>
     </section>
   </main>
-  <footer class="bc-footer">
+  <footer class="bc-footer" id="rodape">
     <div class="bc-shell bc-footer-inner">
       <span>Banca Criativa · Recife, PE</span>
       <a href="https://www.instagram.com/banca.criativa/">@banca.criativa</a>
-      <a href="../">Voltar ao portfólio de Luciano <span aria-hidden="true"><svg class="arrow" aria-hidden="true" viewBox="0 0 18 18"><path d="M3 15 15 3M4 3h11v11" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></a>
+      <a class="bc-link" href="../?origem=banca&amp;retorno=rodape">Conhecer o portfólio de Luciano <span aria-hidden="true"><svg class="arrow" aria-hidden="true" viewBox="0 0 18 18"><path d="M3 15 15 3M4 3h11v11" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></a>
     </div>
   </footer>
 </div>
@@ -384,6 +401,19 @@
  <p role="status"></p>
  <a class="bc-button">Abrir WhatsApp <svg class="arrow" aria-hidden="true" viewBox="0 0 18 18"><path d="M3 15 15 3M4 3h11v11" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
  <button type="button" class="continuar">Continuar escolhendo</button>
+</dialog>
+<dialog id="cardapio-modal" class="demo-modal" aria-labelledby="demo-modal-title">
+ <header class="demo-modal-bar">
+  <div class="demo-modal-label">
+   <span>DEMONSTRAÇÃO · PÁGINA EXTERNA</span>
+   <h2 id="demo-modal-title">Mesa da Rua</h2>
+  </div>
+  <div class="demo-modal-actions">
+   <a href="https://lucianofvital.github.io/banca-cardapio/" target="_blank" rel="noopener">Abrir em outra aba <span aria-hidden="true">↗</span></a>
+   <button type="button" class="demo-close" autofocus aria-label="Fechar cardápio e voltar à Banca">Fechar <span aria-hidden="true">×</span></button>
+  </div>
+ </header>
+ <iframe title="Demonstração externa do cardápio Mesa da Rua" allow="clipboard-write"></iframe>
 </dialog>
 </body>
 </html>

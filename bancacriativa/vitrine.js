@@ -165,3 +165,61 @@ list.querySelector('.continuar').onclick = () => {
 }
 window.addEventListener('pageshow', updateList)
 updateList()
+
+
+// Demonstração real no celular de mesa (desktop) e em tela cheia.
+const demoModal = document.querySelector('#cardapio-modal')
+const demoFrame = demoModal.querySelector('iframe')
+const demoClose = demoModal.querySelector('.demo-close')
+const demoLinks = document.querySelectorAll('[data-open-cardapio]')
+let demoOpener
+if (typeof demoModal.showModal === 'function') {
+  for (const link of demoLinks) {
+    link.setAttribute('aria-haspopup', 'dialog')
+    link.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+      event.preventDefault()
+      if (demoModal.open) return
+      demoOpener = link
+      demoFrame.src = link.href
+      demoModal.showModal()
+      demoClose.focus({preventScroll: true})
+    })
+  }
+  demoClose.addEventListener('click', () => demoModal.close())
+  demoModal.addEventListener('close', () => {
+    demoFrame.removeAttribute('src')
+    demoOpener?.focus({preventScroll: true})
+  })
+}
+
+const desktopDemo = matchMedia('(min-width: 960px)')
+const phone = document.querySelector('.demo-live')
+const still = document.querySelector('.demo-still')
+const caption = document.querySelector('.demo-caption')
+let nearPhone = !('IntersectionObserver' in window)
+function syncPhone() {
+  if (!desktopDemo.matches) {
+    phone.hidden = true
+    phone.removeAttribute('src')
+    still.hidden = false
+    caption.textContent = 'Mesa da Rua · captura da demonstração'
+    return
+  }
+  if (nearPhone && !phone.hasAttribute('src')) phone.src = phone.dataset.src
+}
+phone.addEventListener('load', () => {
+  if (!desktopDemo.matches || !phone.hasAttribute('src')) return
+  phone.hidden = false
+  still.hidden = true
+  caption.textContent = 'Mesa da Rua · navegue no celular'
+})
+if ('IntersectionObserver' in window) {
+  new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return
+    nearPhone = true
+    syncPhone()
+  }, {rootMargin: '300px'}).observe(phone.parentElement)
+}
+desktopDemo.addEventListener('change', syncPhone)
+syncPhone()
