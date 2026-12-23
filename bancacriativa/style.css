@@ -131,7 +131,6 @@ details p{max-width:65ch;margin-top:0}
  body{height:100vh;height:100dvh;display:grid;grid-template-rows:minmax(0,1fr) auto}
  .viewport{overflow:auto;scroll-padding:6px;min-width:0}
  .quote{display:none}
- .mobile-menu{display:flex;align-items:center;font-size:14px;min-height:44px;font-weight:700}
  .opening{padding-block:30px 38px;gap:22px}
  .hero .bc-actions{margin-top:16px}
  .dock{border-top:1px solid #ffffff44}
@@ -143,4 +142,71 @@ details p{max-width:65ch;margin-top:0}
 }
 @media(min-width:480px) and (max-width:639px){
  .case img{object-fit:contain}
+}
+
+/* Letreiro e comanda */
+.counter{position:relative;z-index:2;background:var(--paper)}
+.counter:after{content:"";display:block;height:16px;background:conic-gradient(var(--ink) 25%,transparent 0 50%,var(--ink) 0 75%,transparent 0) 50% 0/16px 16px}
+.counter .bar{border:0;flex-wrap:wrap}
+.counter nav{display:flex;counter-reset:item}
+.counter nav a,.counter button,.counter .quote{
+  font:800 clamp(18px,1.55vw,23px)/1 "Barlow Condensed",sans-serif;
+  text-transform:uppercase;gap:8px;text-decoration:none
+}
+.counter nav a{counter-increment:item;justify-content:flex-start}
+.counter nav a:before{content:"0" counter(item);font:700 12px monospace;color:#ab3218}
+.counter nav a:hover{ text-decoration:underline;text-decoration-thickness:3px;text-decoration-color:var(--hot)}
+.counter button:not([hidden]),.counter .quote{background:var(--hot);align-items:center;border:2px solid var(--ink);box-shadow:3px 3px var(--ink);padding:8px 14px;color:var(--ink)}
+.counter button:not([hidden]){display:flex;min-height:44px}
+.counter button[aria-expanded=true],.counter .quote:hover{background:var(--ink);color:var(--paper);box-shadow:3px 3px var(--hot)}
+.counter button[aria-expanded=true] svg{transform:rotate(90deg)}
+@media(max-width:959px){
+ .counter .bar{padding-block:13px}
+ .counter nav{width:100%;display:grid;gap:0}
+ .counter nav a{border-top:1px dashed #17171780;font-size:22px;min-height:48px}
+ .counter nav a:after{content:"↓";margin-left:auto;font-family:Inter}
+ .counter .quote,.mobile-menu[aria-expanded=false]:not([hidden])+nav{display:none}
+}
+@media(min-width:960px){
+ .counter nav{gap:clamp(14px,2vw,34px)}
+ .counter button:not([hidden]){display:none}
+}
+@media(max-width:799px){
+ .hero .tag{font-size:clamp(9px,2.5vw,12px);letter-spacing:.05em}
+}
+
+/* Fundo da foto */
+.stack{isolation:isolate}
+.stack .chalk{
+  position:absolute;inset:-60% -130% -60% -19%;z-index:-1;
+  pointer-events:none;box-shadow:none;overflow:hidden;--tile:360px;--rise:288px;
+  opacity:.42;mask-image:linear-gradient(90deg,transparent,#000 9%)
+}
+@media(max-width:799px){
+ .stack .chalk{inset:-7% -90% -72%;mask-image:linear-gradient(transparent,#000 9%);--tile:250px;--rise:200px}
+}
+.motion-toggle{
+  z-index:1;position:absolute;bottom:10px;right:12px;width:44px;height:44px;
+  background:var(--ink);border:1px solid #f5efe388;color:var(--paper);border-radius:50%
+}
+.motion-toggle:before{content:"";display:block;width:5px;height:14px;border-inline:4px solid;margin:auto}
+.still .motion-toggle:before{width:0;height:0;border:8px solid transparent;border-left:13px solid;margin-left:10px}
+@media(prefers-reduced-motion:no-preference){
+ .hero.animated .chalk:before{animation:lousa 32s linear infinite}
+ .hero.animated:is(.still,.outside) .chalk:before{animation-play-state:paused}
+ .counter button svg{transition:transform .2s}
+}
+@keyframes lousa{to{transform:translateY(calc(-1 * var(--rise)))}}
+.stack .chalk:before{
+  content:"";position:absolute;inset:0 0 calc(-1 * var(--rise));
+  background:url(media/lousa.svg) 0 0/var(--tile) var(--rise) repeat
+}
+@media(max-width:799px){
+ .hero .bc-actions{gap:10px}
+ .hero .bc-button{gap:4px;padding-inline:10px}
+ .motion-toggle{position:static;margin-left:auto}
+}
+@media(max-width:365px){
+ .hero .bc-button,.hero .bc-link{font-size:12px}
+ .hero .bc-actions{gap:6px}
 }

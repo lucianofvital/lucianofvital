@@ -45,3 +45,38 @@ if (window.gsap && window.ScrollTrigger) {
     })
   })
 }
+
+const menu = document.querySelector('.mobile-menu')
+const header = menu.closest('header')
+menu.hidden = false
+function setMenu(open) {
+  menu.setAttribute('aria-expanded', String(open))
+}
+menu.addEventListener('click', () => setMenu(menu.getAttribute('aria-expanded') !== 'true'))
+document.addEventListener('click', event => {
+  if (!menu.contains(event.target)) setMenu(false)
+})
+header.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+    setMenu(false)
+    menu.focus()
+  }
+})
+
+const hero = document.querySelector('.hero')
+const pause = hero.querySelector('.motion-toggle')
+function updateMotion() {
+  pause.hidden = !motion.matches
+  hero.classList.toggle('animated', motion.matches)
+}
+pause.addEventListener('click', () => {
+  const paused = hero.classList.toggle('still')
+  pause.setAttribute('aria-label', (paused ? 'Retomar' : 'Pausar') + ' animação de fundo')
+})
+motion.addEventListener('change', updateMotion)
+updateMotion()
+if ('IntersectionObserver' in window) {
+  new IntersectionObserver(([entry]) => {
+    hero.classList.toggle('outside', !entry.isIntersecting)
+  }).observe(hero)
+}

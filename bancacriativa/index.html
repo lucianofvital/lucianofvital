@@ -34,11 +34,20 @@
 <body id="topo">
 <div class="viewport">
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
-<header class="dark">
+<header class="counter">
   <div class="wrap bar">
     <a class="brand" href="#topo"><img src="../assets/obra/banca-logo.svg" width="38" height="38" alt=""> BANCA CRIATIVA.</a>
-    <nav aria-label="Principal"><a href="#servicos">Serviços</a><a href="#projetos">Projetos</a><a href="#exemplo">Cardápio</a><a href="#duvidas">Dúvidas</a></nav>
-    <a class="mobile-menu" href="#projetos">Projetos ↓</a>
+    <button class="mobile-menu" hidden aria-expanded="false" aria-controls="menu-banca">
+      <svg width="28" height="24" viewBox="0 0 28 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M2 10C2 0 26 0 26 10Z"/><path d="M2 14H26"/><path d="M2 18H26Q26 22 21 22H7Q2 22 2 18Z"/>
+      </svg> Menu
+    </button>
+    <nav id="menu-banca" aria-label="Principal">
+      <a href="#servicos">Serviços</a>
+      <a href="#projetos">Projetos</a>
+      <a href="#exemplo">Demo de cardápio</a>
+      <a href="#duvidas">Dúvidas</a>
+    </nav>
     <a class="quote" href="https://wa.me/5581995923434?text=Oi%2C%20Luciano%21%20Vim%20pelo%20site%20da%20Banca%20Criativa%20e%20queria%20pedir%20um%20or%C3%A7amento.">Orçamento <svg class="arrow" aria-hidden="true" viewBox="0 0 18 18"><path d="M3 15 15 3M4 3h11v11" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
   </div>
 </header>
@@ -46,12 +55,13 @@
 <section class="dark hero">
  <div class="wrap opening">
   <div>
-   <p class="tag">Design para gastronomia &nbsp; / &nbsp; Recife, PE</p>
+   <p class="tag">Estúdio de design para gastronomia &nbsp; / &nbsp; Recife, PE</p>
    <h1>O sabor é teu.<br>A divulgação<br>é com <em>a Banca.</em></h1>
-   <p class="bc-lead">Artes, cardápios e comunicação visual pra tua hamburgueria, pizzaria, lanchonete ou delivery.</p>
-   <div class="bc-actions"><a class="bc-button" href="https://wa.me/5581995923434?text=Oi%2C%20Luciano%21%20Vim%20pelo%20site%20da%20Banca%20Criativa%20e%20queria%20pedir%20um%20or%C3%A7amento.">Pedir orçamento <span aria-hidden="true"><svg class="arrow" aria-hidden="true" viewBox="0 0 18 18"><path d="M3 15 15 3M4 3h11v11" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></a><a class="bc-link" href="#servicos">Ver serviços ↓</a></div>
+   <p class="bc-lead">A gente cria posts, cardápios e cartazes pra divulgar o que sai da tua cozinha.</p>
+   <div class="bc-actions"><a class="bc-button" href="https://wa.me/5581995923434?text=Oi%2C%20Luciano%21%20Vim%20pelo%20site%20da%20Banca%20Criativa%20e%20queria%20pedir%20um%20or%C3%A7amento.">Pedir orçamento <span aria-hidden="true"><svg class="arrow" aria-hidden="true" viewBox="0 0 18 18"><path d="M3 15 15 3M4 3h11v11" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></a><a class="bc-link" href="#servicos">Ver serviços ↓</a><button hidden class="motion-toggle" aria-label="Pausar animação de fundo"></button></div>
   </div>
   <figure class="stack">
+   <div class="chalk" aria-hidden="true"></div>
    <div class="back"></div>
    <div class="photo"><img src="media/mesa.webp" alt="Smash com cheddar no papel estampado da Mesa da Rua" fetchpriority="high"><b>Mesa da Rua <small>Conceito 01</small></b></div>
    <div class="seal" aria-hidden="true">Feito no<br>Recife</div>
