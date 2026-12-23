@@ -210,3 +210,103 @@ details p{max-width:65ch;margin-top:0}
  .hero .bc-button,.hero .bc-link{font-size:12px}
  .hero .bc-actions{gap:6px}
 }
+
+/* Catálogo */
+[hidden]{display:none!important}
+.departamentos{display:grid;gap:5px;margin-top:24px}
+.departamentos a{border:2px solid;display:flex;gap:12px;padding:12px;font:800 21px/1 var(--type);text-transform:uppercase}
+.departamentos a[aria-current],.departamentos a:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.departamentos small{font:700 13px monospace}
+.departamentos [aria-current] small{color:var(--hot)}
+.departamentos span{margin-left:auto;font-family:Inter}
+.legenda{font-size:14px;margin:18px 0 30px}
+.legenda a,.produto p a{display:inline-block;text-decoration:underline;text-underline-offset:3px;font-weight:700}
+.dept{display:grid;column-gap:32px;margin-top:32px;outline:0;box-shadow:none}
+.dept>*:not(article){grid-column:1/-1}
+.dept>p{max-width:74ch;margin:10px 0}
+.dept>h4,.produto h4,.produto h5{font:800 28px/1.05 var(--type);margin:0;text-transform:uppercase}
+.dept>h4{background:var(--hot);width:fit-content;padding:6px 10px;margin:28px 0 8px}
+.produto{padding:22px 0;border-top:1px dashed;display:grid;grid-template-columns:31% 1fr;gap:16px;align-items:start;scroll-margin-top:12px}
+.produto>div+div{display:contents}
+.produto p{font-size:15px;margin:0;grid-column:1/-1}
+.produto h4,.produto h5{align-self:center}
+.pedir{display:flex;gap:8px;flex-wrap:wrap;grid-column:1/-1}
+.pedir a,.pedir label,#lista label,.sugestoes button,.continuar{cursor:pointer;display:flex;align-items:center;padding:10px;min-height:44px;gap:8px;font:700 14px Inter,sans-serif;border:1px solid;background:none;color:var(--ink)}
+.pedir a,.sugestoes button{background:var(--hot);border-color:var(--hot)}
+.pedir a:hover,.sugestoes button:hover,.pedir label:has(:checked){background:var(--ink);color:var(--paper);border-color:var(--ink)}
+input[type=checkbox]{margin:0;width:19px;height:19px;accent-color:var(--hot);flex:none}
+.amostra{display:grid;place-items:center;container-type:inline-size;aspect-ratio:1;width:100%;overflow:hidden;background:#ffbd96}
+.amostra div{width:72%;font:800 14cqw/.96 var(--type);text-transform:uppercase;color:#fff2d8;padding:6%;overflow-wrap:anywhere;transform:rotate(-7deg);background:#1439a6;box-shadow:3cqw 5cqw 8cqw #0004}
+.amostra small{display:block;font:700 7cqw/1.4 Inter,sans-serif;margin-top:5%;padding-top:4%;border-top:1px solid}
+.amostra img{display:block;width:100%;margin-top:7%}
+.amostra.post,.story,.celular,.links,.selo,.vinil{background:#9bbafa}
+.amostra.post div,.story div,.flyer div,.serie div,.site div{aspect-ratio:.85;text-shadow:0 1px 5px black;background:linear-gradient(#0009,transparent),url(media/combo-casa.webp) center/cover}
+.story div,.links div,.celular div{width:49%;aspect-ratio:.56;border:2cqw solid #171717;border-radius:5cqw;font-size:9cqw}
+.celular div{padding:0;overflow:hidden}
+.celular img{margin:0}
+.links small{background:white;color:#171717;font-size:5cqw;padding:1cqw}
+.foto,.marca,.serie,.lacre,.pontos{background:#f1b435}
+.foto div{width:80%;aspect-ratio:1;background:url(media/tempero.webp) center bottom/cover;border:3cqw solid white}
+.marca div,.selo div,.vinil div{display:grid;align-content:center;text-align:center;aspect-ratio:1;border-radius:50%;font-size:11cqw}
+.marca div,.pontos div{background:#10372a;font:700 10cqw Georgia;text-transform:none}
+.serie div{background:url(media/tempero.webp) center 75%/cover;box-shadow:4cqw 4cqw #163928,8cqw 8cqw #fff2d8}
+.folha,.comanda{background:#1d47ae}
+.folha div,.comanda div{background:#fff3cd;color:#152b64;font-size:10cqw;width:60%;transform:rotate(8deg)}
+.codigo{background:linear-gradient(#dcc29e 62%,#ae7544 62%)}
+.codigo div{transform:skew(-5deg);width:60%;font-size:9cqw;box-shadow:5cqw 2cqw #101d46}
+.vinil img{width:70%;margin:3% auto 0}
+.flyer div,.site div{background-image:linear-gradient(#0005,transparent),url(media/forno.webp);background-position:bottom}
+.site div{aspect-ratio:1.5;width:88%;font:italic bold 10cqw Georgia;text-transform:none;border-top:5cqw solid ivory}
+.lacre div,.placa div{background:#10372a;text-align:center;font-size:10cqw;width:90%}
+.faixa div{background:#ac1910;width:95%;text-align:center}
+.placa{background:#a9c1b4}
+.sugestoes{display:grid;gap:24px;margin-top:36px}
+.sugestoes article{border-top:3px solid;padding:22px 0;display:flex;flex-direction:column;align-items:start}
+.sugestoes button{margin-top:auto}
+.processo{padding-bottom:58px}
+.processo ol{counter-reset:step;gap:18px}
+.processo li{border-top:1px solid;padding-top:16px}
+.processo li p{font:400 16px/1.5 Inter,sans-serif;text-transform:none;letter-spacing:0}
+.processo li:before{color:#ad3014}
+.revisar{background:var(--hot);color:var(--ink);font:800 16px Inter,sans-serif;min-height:64px;border:6px solid var(--ink);padding-bottom:env(safe-area-inset-bottom);cursor:pointer}
+#lista{background:var(--paper);color:var(--ink);width:min(94%,510px);border:none;padding:24px;max-height:90dvh}
+#lista::backdrop{background:#000b}
+#lista h2{font-size:40px;margin-bottom:12px}
+#lista form{float:right}
+#lista form button{width:44px;height:44px;background:none;border:1px solid;font-size:26px;color:inherit}
+#lista label{border-width:1px 0 0}
+#lista .bc-button,.continuar{width:100%;justify-content:center;margin-top:10px}
+html:has(dialog[open]),body:has(dialog[open]) .viewport{overflow:hidden}
+@media(min-width:640px){
+ .departamentos,.sugestoes{grid-template-columns:repeat(2,1fr)}
+ .departamentos a:last-child{grid-column:1/-1}
+ .produto{grid-template-columns:30% 1fr}
+ .produto>div+div{display:block}
+ .produto p{margin:12px 0}
+}
+@media(min-width:800px){
+ .revisar{position:fixed;right:18px;bottom:14px;z-index:6;padding:10px 18px}
+ html:has(.revisar:not([hidden])){scroll-padding-bottom:90px}
+ body:has(.revisar:not([hidden])){padding-bottom:90px}
+ .departamentos{grid-template-columns:1fr 1.35fr 1fr}
+ .departamentos a:last-child{grid-column:auto}
+}
+@media(min-width:1040px){
+ .dept{grid-template-columns:1fr 1fr}
+ .departamentos a{font-size:26px;padding:20px}
+ .sugestoes{grid-template-columns:repeat(4,1fr)}
+ .processo ol{grid-template-columns:repeat(5,1fr)}
+}
+.pedir a{gap:1px}
+.amostra img[src$="qr.png"]{image-rendering:pixelated}
+@media(max-width:370px){
+ .pedir label,.pedir a{font-size:13px;padding:8px}
+}
+/* Mantém os módulos do QR alinhados à grade de pixels em miniaturas. */
+@container (max-width: 174px){
+ .amostra:is(.codigo,.vinil) div{transform:none;width:100%;height:100%;padding:0;display:grid;place-items:center;font-size:0;background:none;box-shadow:none}
+ .amostra:is(.codigo,.vinil) img{width:min(100cqw,123px);margin:0}
+}
+@media(max-width:639px){
+ .produto:has(.codigo,.vinil){grid-template-columns:max(31%,88px) 1fr}
+}

@@ -80,3 +80,88 @@ if ('IntersectionObserver' in window) {
     hero.classList.toggle('outside', !entry.isIntersecting)
   }).observe(hero)
 }
+
+// Os links diretos também funcionam com o catálogo inteiro aberto, sem JS.
+const departments = [...document.querySelectorAll('.dept')]
+const categories = document.querySelector('.departamentos')
+function showDepartment(hash, scroll = false) {
+  const target = document.getElementById(hash.slice(1))
+  const active = target?.closest('.dept')
+  if (!active && !scroll) return
+  const current = active || departments[0]
+  for (const section of departments) {
+    section.hidden = current !== section
+    const link = categories.querySelector('[href="#' + section.id + '"]')
+    if (section.hidden) link.removeAttribute('aria-current')
+    else link.setAttribute('aria-current', 'true')
+  }
+  window.ScrollTrigger?.refresh()
+  if (active) {
+    current.focus({preventScroll: true})
+    const anchor = target === current ? categories : target
+    anchor.scrollIntoView()
+  }
+}
+showDepartment(location.hash, true)
+window.addEventListener('hashchange', () => showDepartment(location.hash))
+
+const products = [...document.querySelectorAll('.produto input')]
+const review = document.querySelector('.revisar')
+const list = document.querySelector('#lista')
+const send = list.querySelector('a')
+const dock = document.querySelector('.dock')
+const general = [...document.querySelectorAll('.quote,.hero .bc-button,.bc-close .bc-button,.dock a')]
+const initial = general.map(link => link.href)
+const whatsapp = new URL(initial[0])
+const selected = () => products.filter(item => item.checked)
+function updateList() {
+  const items = selected()
+  review.hidden = !items.length
+  review.querySelector('span').textContent = items.length
+  dock.hidden = !!items.length
+  whatsapp.searchParams.set('text', 'Oi, Luciano! Vim pelo site da Banca Criativa e queria um orçamento para:\n' +
+    items.map(item => '• ' + item.value).join('\n'))
+  general.forEach((link, i) => { link.href = items.length ? whatsapp.href : initial[i] })
+  send.hidden = !items.length
+  if (items.length) send.href = whatsapp.href
+  else send.removeAttribute('href')
+  list.querySelector('[role=status]').textContent = items.length
+    ? (items.length === 1 ? '1 peça selecionada' : items.length + ' peças selecionadas')
+    : 'Seleciona pelo menos uma peça pra abrir o WhatsApp.'
+}
+function openList(options = []) {
+  const rows = list.querySelector('.itens')
+  rows.replaceChildren()
+  for (const item of new Set([...selected(), ...options])) {
+    const label = document.createElement('label')
+    const copy = item.cloneNode()
+    copy.checked = item.checked
+    copy.onchange = () => {
+      item.checked = copy.checked
+      updateList()
+    }
+    label.append(copy, item.value)
+    rows.append(label)
+  }
+  updateList()
+  list.showModal()
+}
+document.querySelector('.multi').hidden = false
+for (const product of products) {
+  product.parentElement.hidden = false
+  product.onchange = updateList
+}
+for (const button of document.querySelectorAll('[data-itens]')) {
+  button.hidden = false
+  button.previousElementSibling.hidden = true
+  button.onclick = () => openList(button.dataset.itens.split(' ').map(id =>
+    document.getElementById(id).querySelector('input')))
+}
+review.onclick = () => openList()
+list.querySelector('.continuar').onclick = () => {
+  list.close()
+  categories.querySelector('[aria-current]').focus()
+  categories.scrollIntoView()
+}
+window.addEventListener('pageshow', updateList)
+updateList()
