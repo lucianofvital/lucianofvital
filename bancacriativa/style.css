@@ -381,3 +381,79 @@ html:has(dialog[open]){overflow:hidden;overscroll-behavior:none}
   .demo-card-copy{min-height:0}
  }
 }
+
+/* A vitrine comercial prioriza três ofertas; o catálogo é uma consulta complementar. */
+#solucoes{padding-bottom:34px}
+#solucoes h2{margin-bottom:26px}
+.offers-grid{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+.offer{min-width:0;display:grid;grid-template-rows:auto 1fr auto;gap:18px;padding:16px;border:1px solid var(--ink);background:#f9f3e9}
+.offer-primary{background:var(--ink);color:var(--paper);border-top:6px solid var(--hot)}
+.offer-media{position:relative;overflow:hidden;aspect-ratio:2.15;min-width:0;background:#e6ded0}
+.offer-menus{background:linear-gradient(120deg,#ffd344 0 49.9%,#e9b6ad 50%)}
+.offer-menus img{position:absolute;top:10%;width:42%;height:auto;border:5px solid var(--ink);border-radius:14px;box-shadow:3px 6px 15px #0005}
+.offer-menus img:first-child{left:9%;transform:rotate(-8deg)}
+.offer-menus img:last-child{right:9%;transform:rotate(7deg);top:17%}
+.offer-delivery img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 63%}
+.offer-posts{display:flex;justify-content:center;align-items:center;background:#9bbafa;container-type:inline-size}
+.offer-posts>div{position:relative;display:flex;flex-direction:column;justify-content:space-between;width:38%;aspect-ratio:1;font:800 7.2cqw/.95 var(--type);text-transform:uppercase;padding:3%;background:linear-gradient(#151a25a8,transparent),url(media/combo-casa.webp) center/cover;color:#fff1cf;box-shadow:3px 5px 9px #0004;transform:rotate(-8deg)}
+.offer-posts>div+div{width:26%;aspect-ratio:9/16;transform:rotate(8deg);margin-left:-6%;border:2px solid #171717;font-size:6.2cqw}
+.offer-posts small{font:700 2.8cqw/1.4 Inter,sans-serif;background:#123cac;padding:1cqw;width:fit-content}
+.offer-copy h3{font-size:clamp(33px,3.15vw,46px);margin:0 0 12px}
+.offer-copy p{margin:0;font-size:16px;line-height:1.5}
+.offer-copy .offer-detail{margin-top:10px;font-size:14px;color:#4f493f}
+.offer-primary .offer-detail{color:#ded7cd}
+.offer-actions{display:flex;align-items:flex-start;flex-direction:column;gap:6px}
+.offer-actions .bc-button{width:100%;justify-content:space-between;gap:10px;min-height:50px;text-align:left}
+.offer:not(.offer-primary) .bc-button{background:transparent;border:1px solid var(--ink)}
+.offer:not(.offer-primary) .bc-button:hover{background:var(--ink);color:var(--paper)}
+.offer-primary .bc-button:hover{background:var(--paper);color:var(--ink)}
+.catalog-section{padding:0 0 clamp(36px,5vw,64px);scroll-margin-top:16px}
+.catalog-heading{padding-top:22px;border-top:1px solid #17171760}
+.catalog-heading h2{font-size:clamp(27px,3.4vw,42px);margin:0 0 8px}
+.catalog-heading p{margin:0 0 16px;font-size:15px}
+.catalog-drawer{border:1px solid #17171770}
+.catalog-drawer>summary{min-height:52px;list-style:none;display:flex;align-items:center;gap:12px;padding:12px 16px;font-size:15px}
+.catalog-drawer>summary::-webkit-details-marker{display:none}
+.catalog-drawer>summary span{margin-left:auto;font-size:12px;font-weight:600;white-space:nowrap}
+.catalog-drawer>summary::after{content:"+";font:800 24px/1 var(--type)}
+.catalog-drawer[open]>summary::after{content:"−"}
+.catalog-drawer[open]>summary{border-bottom:1px solid #17171770}
+.catalog-content{padding:16px clamp(14px,3vw,30px) 26px}
+.catalog-content>p{margin-top:0}
+.catalog-content details p{max-width:none}
+.catalog-combos{margin-top:40px;padding-top:28px;border-top:1px solid}
+.catalog-combos .sugestoes{margin-top:20px}
+.catalog-combos h3{font-size:clamp(28px,3vw,40px)}
+@media(min-width:640px) and (max-width:959px){
+ .offers-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .offer-primary{grid-column:1/-1;grid-template-columns:1fr 1fr;grid-template-rows:1fr auto;align-items:start}
+ .offer-primary .offer-media{grid-row:1/3;align-self:stretch;aspect-ratio:auto;min-height:240px}
+ .offer-primary .offer-actions{grid-column:2}
+}
+@media(min-width:960px){
+ .offers-grid{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+ .offer{padding:20px;gap:22px}
+ .offer:not(.offer-primary){border-top:6px solid var(--ink)}
+}
+@media(max-width:639px){
+ .opening{gap:18px}
+ .opening .stack{width:min(68%,255px)}
+ .offer{gap:14px}
+ .offer-copy{grid-row:1}
+ .offer-media{grid-row:2;aspect-ratio:2.65}
+ .offer-actions{grid-row:3}
+ .offer-primary .offer-media{aspect-ratio:2.4}
+ .offer-menus img{width:38%}
+ .catalog-drawer>summary{padding-inline:12px;gap:7px;font-size:14px}
+ #solucoes{padding-top:37px}
+}
+/* A primeira rolagem já aponta a vitrine, sem perder a montagem original. */
+.offer-delivery img{object-position:center 34%}
+@media(min-width:960px){
+ .opening{padding-block:clamp(48px,4.3vw,68px)}
+ .opening .stack{width:min(100%,460px)}
+}
+@media(max-width:639px){
+ .opening .stack{width:min(65%,205px)}
+ .opening{padding-bottom:30px}
+}

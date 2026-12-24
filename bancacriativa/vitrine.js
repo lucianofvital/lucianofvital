@@ -81,11 +81,14 @@ if ('IntersectionObserver' in window) {
   }).observe(hero)
 }
 
-// Os links diretos também funcionam com o catálogo inteiro aberto, sem JS.
+// O catálogo fica recolhido na entrada; links diretos revelam a categoria certa.
 const departments = [...document.querySelectorAll('.dept')]
 const categories = document.querySelector('.departamentos')
+const catalog = document.querySelector('#catalogo-detalhes')
+const catalogSection = document.querySelector('#servicos')
 function showDepartment(hash, scroll = false) {
   const target = document.getElementById(hash.slice(1))
+  if (target && catalogSection.contains(target)) catalog.open = true
   const active = target?.closest('.dept')
   if (!active && !scroll) return
   const current = active || departments[0]
@@ -104,6 +107,11 @@ function showDepartment(hash, scroll = false) {
 }
 showDepartment(location.hash, true)
 window.addEventListener('hashchange', () => showDepartment(location.hash))
+catalog.addEventListener('toggle', () => window.ScrollTrigger?.refresh())
+// Mesmo hash: reabrir quando a pessoa fechou o catálogo.
+for (const link of document.querySelectorAll('a[href="#servicos"]')) {
+  link.addEventListener('click', () => { catalog.open = true })
+}
 
 const products = [...document.querySelectorAll('.produto input')]
 const review = document.querySelector('.revisar')
@@ -160,6 +168,7 @@ for (const button of document.querySelectorAll('[data-itens]')) {
 review.onclick = () => openList()
 list.querySelector('.continuar').onclick = () => {
   list.close()
+  catalog.open = true
   categories.querySelector('[aria-current]').focus()
   categories.scrollIntoView()
 }
