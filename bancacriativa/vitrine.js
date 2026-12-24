@@ -134,8 +134,8 @@ function updateList() {
   if (items.length) send.href = whatsapp.href
   else send.removeAttribute('href')
   list.querySelector('[role=status]').textContent = items.length
-    ? (items.length === 1 ? '1 peça selecionada' : items.length + ' peças selecionadas')
-    : 'Seleciona pelo menos uma peça pra abrir o WhatsApp.'
+    ? (items.length === 1 ? '1 item selecionado' : items.length + ' itens selecionados')
+    : 'Escolhe pelo menos um item para pedir o orçamento.'
 }
 function openList(options = []) {
   const rows = list.querySelector('.itens')
@@ -205,7 +205,7 @@ if (typeof demoModal.showModal === 'function') {
       demoModal.showModal()
       demoClose.focus({preventScroll: true})
       clearTimeout(demoTimer)
-      demoTimer = setTimeout(() => { if (demoModal.open && !demoLoad.hidden) demoLoad.querySelector('p').textContent = 'O cardápio não carregou aqui. Tenta abrir diretamente.' }, 9000)
+      demoTimer = setTimeout(() => { if (demoModal.open && !demoLoad.hidden) demoLoad.querySelector('p').textContent = 'Não foi possível carregar o cardápio. Tenta abrir em outra aba.' }, 9000)
     })
   }
   demoClose.addEventListener('click', () => demoModal.close())
@@ -243,7 +243,7 @@ for (const figure of document.querySelectorAll('.bc-menu-shot[data-demo-slug]'))
     if (!desktopDemo.matches || !phone.hasAttribute('src') || !trustedReady(event,phone,figure.dataset.demoSlug)) return
     phone.hidden = false
     still.hidden = true
-    caption.textContent = 'Navegue no celular · role e personalize'
+    caption.textContent = 'Cardápio interativo · experimenta montar um pedido'
   })
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(([entry]) => {
