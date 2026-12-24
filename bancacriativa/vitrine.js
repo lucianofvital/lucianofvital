@@ -167,12 +167,18 @@ window.addEventListener('pageshow', updateList)
 updateList()
 
 
-// Demonstração real no celular de mesa (desktop) e em tela cheia.
+// Demonstrações reais: o app sinaliza estar pronto, sem assumir que iframe load é sucesso.
 const demoModal = document.querySelector('#cardapio-modal')
 const demoFrame = demoModal.querySelector('iframe')
 const demoClose = demoModal.querySelector('.demo-close')
+const demoLoad = demoModal.querySelector('.demo-load')
 const demoLinks = document.querySelectorAll('[data-open-cardapio]')
-let demoOpener
+let demoOpener, demoTimer
+function trustedReady(event,frame,slug) {
+  return event.source === frame.contentWindow &&
+    event.origin === new URL(frame.src).origin &&
+    event.data?.type === 'banca-cardapio-ready' && event.data.slug === slug
+}
 if (typeof demoModal.showModal === 'function') {
   for (const link of demoLinks) {
     link.setAttribute('aria-haspopup', 'dialog')
@@ -181,45 +187,62 @@ if (typeof demoModal.showModal === 'function') {
       event.preventDefault()
       if (demoModal.open) return
       demoOpener = link
+      demoModal.querySelector('#demo-modal-title').textContent = link.dataset.demoName
+      demoModal.querySelectorAll('a').forEach(a => { a.href = link.href })
+      demoFrame.title = 'Demonstração externa de ' + link.dataset.demoName
+      demoLoad.hidden = false
+      demoLoad.querySelector('p').textContent = 'Carregando cardápio…'
       demoFrame.src = link.href
       demoModal.showModal()
       demoClose.focus({preventScroll: true})
+      clearTimeout(demoTimer)
+      demoTimer = setTimeout(() => { if (demoModal.open && !demoLoad.hidden) demoLoad.querySelector('p').textContent = 'O cardápio não carregou aqui. Tenta abrir diretamente.' }, 9000)
     })
   }
   demoClose.addEventListener('click', () => demoModal.close())
   demoModal.addEventListener('close', () => {
+    clearTimeout(demoTimer)
     demoFrame.removeAttribute('src')
+    demoLoad.hidden = false
     demoOpener?.focus({preventScroll: true})
+  })
+  window.addEventListener('message', event => {
+    if (demoModal.open && demoFrame.hasAttribute('src') && trustedReady(event,demoFrame,demoOpener.dataset.demoSlug)) {
+      clearTimeout(demoTimer)
+      demoLoad.hidden = true
+    }
   })
 }
 
 const desktopDemo = matchMedia('(min-width: 960px)')
-const phone = document.querySelector('.demo-live')
-const still = document.querySelector('.demo-still')
-const caption = document.querySelector('.demo-caption')
-let nearPhone = !('IntersectionObserver' in window)
-function syncPhone() {
-  if (!desktopDemo.matches) {
-    phone.hidden = true
-    phone.removeAttribute('src')
-    still.hidden = false
-    caption.textContent = 'Mesa da Rua · captura da demonstração'
-    return
+for (const figure of document.querySelectorAll('.bc-menu-shot[data-demo-slug]')) {
+  const phone = figure.querySelector('.demo-live')
+  const still = figure.querySelector('.demo-still')
+  const caption = figure.querySelector('.demo-caption')
+  let nearPhone = !('IntersectionObserver' in window)
+  function syncPhone() {
+    if (!desktopDemo.matches) {
+      phone.hidden = true
+      phone.removeAttribute('src')
+      still.hidden = false
+      caption.textContent = 'Prévia do cardápio'
+      return
+    }
+    if (nearPhone && !phone.hasAttribute('src')) phone.src = phone.dataset.src
   }
-  if (nearPhone && !phone.hasAttribute('src')) phone.src = phone.dataset.src
+  window.addEventListener('message',event => {
+    if (!desktopDemo.matches || !phone.hasAttribute('src') || !trustedReady(event,phone,figure.dataset.demoSlug)) return
+    phone.hidden = false
+    still.hidden = true
+    caption.textContent = 'Navegue no celular · role e personalize'
+  })
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return
+      nearPhone = true
+      syncPhone()
+    }, {rootMargin:'300px'}).observe(phone.parentElement)
+  }
+  desktopDemo.addEventListener('change',syncPhone)
+  syncPhone()
 }
-phone.addEventListener('load', () => {
-  if (!desktopDemo.matches || !phone.hasAttribute('src')) return
-  phone.hidden = false
-  still.hidden = true
-  caption.textContent = 'Mesa da Rua · navegue no celular'
-})
-if ('IntersectionObserver' in window) {
-  new IntersectionObserver(([entry]) => {
-    if (!entry.isIntersecting) return
-    nearPhone = true
-    syncPhone()
-  }, {rootMargin: '300px'}).observe(phone.parentElement)
-}
-desktopDemo.addEventListener('change', syncPhone)
-syncPhone()
