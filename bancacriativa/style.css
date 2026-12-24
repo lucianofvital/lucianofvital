@@ -353,3 +353,31 @@ html:has(dialog[open]){overflow:hidden;overscroll-behavior:none}
 @media(max-width:799.98px){
  .revisar{border:6px solid var(--ink);padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px))}
 }
+
+/* Duas demonstrações premium, com a identidade de cada estabelecimento. */
+.demo-intro{max-width:66ch}.demo-gallery{display:grid;gap:22px;margin-top:36px;grid-template-columns:minmax(0,1fr)}
+.demo-card{--demo-accent:#ffd344;display:grid;align-content:start;gap:23px;padding:clamp(16px,3vw,30px);border:1px solid #ffffff33;background:#202020;min-width:0}
+.demo-card-fatia{--demo-accent:#e9b6ad}
+.demo-card-copy{display:grid;gap:12px;border-top:5px solid var(--demo-accent);padding-top:18px}
+.demo-card-copy .bc-eyebrow{margin:0;color:var(--demo-accent)}
+.demo-card-copy h3{font-size:clamp(38px,4.1vw,62px);line-height:.95}
+.demo-card-title{font-weight:800;font-size:19px}
+.demo-card-copy p:not(.bc-eyebrow){margin:0}
+.demo-card-copy .bc-actions{margin-top:4px;gap:7px 16px}
+.demo-card .bc-menu-shot{width:min(100%,390px);min-width:0}
+.demo-card .demo-phone{box-shadow:6px 7px 0 var(--demo-accent)}
+.demo-card .demo-phone-screen{aspect-ratio:390/744}
+.demo-card .demo-phone-screen img{object-position:top}
+.demo-modal-content{position:relative;min-height:0;overflow:hidden}
+.demo-modal-content iframe{height:100%;width:100%}
+.demo-load{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;gap:20px;padding:24px;text-align:center;background:var(--paper);z-index:2}
+.demo-load p{max-width:34ch}
+@media(min-width:960px){.demo-gallery{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}.demo-card{grid-template-rows:auto 1fr}.demo-card-copy{min-height:270px}.demo-card .bc-menu-shot{align-self:start}.demo-card .demo-phone-screen{aspect-ratio:390/680}}
+@media(min-width:960px){
+ .demo-card-copy{min-height:320px}
+ @supports(grid-template-rows:subgrid){
+  .demo-gallery{grid-template-rows:auto auto}
+  .demo-card{grid-row:span 2;grid-template-rows:subgrid}
+  .demo-card-copy{min-height:0}
+ }
+}
